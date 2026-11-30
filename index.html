@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1112">
+  <meta name="description" content="交互式三维经络穴位图谱与针灸方案演示">
+  <title>经络图谱 · 三维经络与穴位</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="经络图谱首页">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span><strong>经络图谱</strong><small>MERIDIAN ATLAS</small></span>
+    </a>
+    <nav class="tabs" aria-label="工作区">
+      <button id="atlas-tab" class="tab active" aria-pressed="true">经络图谱</button>
+      <button id="simulation-tab" class="tab" aria-pressed="false">针灸演示</button>
+    </nav>
+    <button id="sources-button" class="quiet source-button">资料来源</button>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">人体经络 · 三维图谱</p><h1 id="page-title">三维经络与穴位</h1></div>
+      <p class="coverage"><strong>362</strong> 个国标经穴 <span></span> <strong>20</strong> 条经脉</p>
+    </section>
+    <div class="workspace">
+      <aside class="panel filters" aria-label="经络筛选">
+        <div class="panel-heading"><h2>经络筛选</h2><button id="clear-filters" class="quiet">清除</button></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索穴名或编号" placeholder="搜索穴名或编号"></label>
+        <div id="filter-groups" class="filter-groups"></div>
+      </aside>
+      <section class="viewer" aria-label="三维人体查看器">
+        <div id="viewport"></div>
+        <div class="view-head"><div><span class="online"></span><strong>人体模型</strong></div><span id="active-caption">正面</span></div>
+        <div id="scene-message" class="scene-message" role="status">正在加载人体模型…</div>
+        <div class="view-tools" aria-label="视角">
+          <button data-view="front" class="active">正面</button><button data-view="back">背面</button><button data-view="side">侧面</button>
+          <button id="reset-view" aria-label="重置视角" title="重置视角">⟲</button>
+        </div>
+        <div class="zoom-tools"><button id="zoom-in" aria-label="放大">+</button><button id="zoom-out" aria-label="缩小">−</button></div>
+        <p class="view-hint">拖动旋转 <span>·</span> 滚动或双指缩放</p>
+      </section>
+      <aside class="panel inspector" aria-label="穴位与演示">
+        <section id="atlas-panel">
+          <div class="panel-heading"><h2>穴位详情</h2><span id="detail-tag" class="pill">经穴</span></div>
+          <div id="point-detail" aria-live="polite"></div>
+          <div class="list-heading"><h3 id="list-title">穴位索引</h3><span id="result-count"></span><button id="list-toggle" class="quiet" aria-expanded="true" aria-controls="point-list">收起</button></div>
+          <div id="point-list" class="point-list"></div>
+        </section>
+        <section id="simulation-panel" hidden>
+          <div class="panel-heading"><h2>针灸演示</h2><span class="pill">示教</span></div>
+          <label class="plan-label" for="plan-text">粘贴中文方案</label>
+          <textarea id="plan-text" rows="4" placeholder="例如：先标记左侧合谷，再标记双侧内关。"></textarea>
+          <div class="plan-actions"><button id="parse-plan" class="primary">识别穴位</button><button id="load-example" class="quiet">填入演示示例</button></div>
+          <div id="simulation-status" class="simulation-status" role="status"></div>
+          <div id="plan-review" hidden>
+            <h3>确认演示顺序</h3><ol id="plan-list" class="plan-list"></ol>
+            <div id="add-row" class="add-row" hidden>
+              <label>添加穴位 <input id="manual-point" list="point-options" placeholder="输入穴名或编号"><datalist id="point-options"></datalist></label>
+              <button id="add-point">添加</button>
+            </div>
+            <label class="confirm"><input type="checkbox" id="confirm-plan"> 我已核对穴位、侧别与顺序</label>
+            <div class="player">
+              <button id="play" class="primary" disabled>播放</button><button id="step" disabled>单步</button><button id="replay" disabled>重播</button>
+            </div>
+            <p id="playback-progress" class="playback-progress" aria-live="polite"></p>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer><span>经穴名称与定位 · GB/T 12346-2021</span><span>教学示意</span></footer>
+  </main>
+  <dialog id="sources-dialog">
+    <div class="panel-heading"><h2>资料来源与许可</h2><button id="close-sources" aria-label="关闭">×</button></div>
+    <p>国标用于穴名、编号和定位说明。浏览器中的模型位置是示意，模型与大部分经穴坐标沿用 Acu361 的参考体位。印堂的位置以两侧攒竹之间的眉间中点为基准另行标注。迎香的侧别按人体解剖方向显示。</p>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=397548AE7248D3D87DD15E0AB8107185">GB/T 12346-2021《经穴名称与定位》</a></li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/Elwyn921/Acu361/tree/f5cd195b03e65f3fb99c383fae91040ee964830c">Acu361 · Zhang、Reese、He、Zhu</a> · <a href="./assets/acu361-license.txt">CC BY-SA 4.0</a></li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a>、<a target="_blank" rel="noopener" href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">BodyParts3D</a> · <a href="./assets/acu361-attributions.md">完整署名</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.cqtn.gov.cn/bm/qwsjkw/zwgk_25192/zfxxgkml_bm/jkkp/202402/t20240228_12970105.html">奇经八脉循行</a> · <a target="_blank" rel="noopener" href="https://www.sport.gov.cn/qgzx/n5407/c28573064/content.html">八脉交会穴</a></li>
+    </ul>
+    <p>针灸演示仅展示虚拟标记、位置和顺序。方案文本在当前浏览器页面内处理。</p>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
