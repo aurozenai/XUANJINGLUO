@@ -2,66 +2,89 @@
 
 > 更新时间：2026-12-03。本文件说明项目当前做到哪里、各文件是什么、下一步怎么做。需求以 [PRD.md](PRD.md) 为唯一依据，本文件只记录实施进度和决策。
 
-## 一句话现状
+## 当前里程碑
 
-项目停在里程碑 **M0（脚手架）中途**：依赖已安装，主数据源 Acu361 已固定版本并可拉取，361 个经穴、50 个经外奇穴和 6 条奇经的中文临床文字已由 AI 起草完毕（**未经针灸师复核**）。**应用代码、构建脚本、测试和 3D 界面都还没有开始写**，目前无法运行任何页面。代码尚未提交到 git。
+**M0 至 M5 的功能已实现。** 可在男性、女性和中性 3D 图谱之间切换，浏览 12 条主经脉和奇经八脉，切换皮肤、肌肉、骨骼及四个预设视角，按穴名、拼音、编号或别名查找穴位。印堂、国标定位页码、腹五针和默认自定义穴已纳入静态图谱。临床文字和穴位坐标标记为“待复核”，女性和中性体表的穴位额外标注“近似位置”。穴位面板可切换到模拟针刺，设置针具和方向，播放进针及手法，独立计时并起针。方案库支持本地管理、复核和按患者体侧执行。执行结束后，可从实际进针与起针生成治疗记录。
 
-## 环境要求
+## 本地运行
 
-- Node.js 22 及以上（开发时用的是 v26.3.0），npm 10 及以上。
-- git（拉取 Acu361 用）。
-- Python 3 不是必需的，只在检查数据时临时用过。
-
-## 快速上手
+需要 Node.js 22.12 或更新的受支持版本、npm 10+ 和 Git。
 
 ```bash
-npm install
+npm ci
+npm run setup
+npm run dev
 ```
 
+`setup` 先将 Acu361 拉到 `vendor/acu361`，固定在 commit `f5cd195b03e65f3fb99c383fae91040ee964830c`，再下载并验证 HuBMAP 女性体表 v1.3 的 SHA-256，生成图谱 JSON 和 Meshopt GLB。修改 `data/authored/` 后运行 `npm run data:build`。Vite 生产构建预缓存界面和图谱 JSON，GLB 使用访问后缓存。生成的资源与上游检出目录均已加入 `.gitignore`。
+
 ```bash
+npm test
 npx playwright install chromium
+npm run e2e
+npm run build
 ```
-
-```bash
-npm run data:fetch
-```
-
-`data:fetch` 会把 Acu361 拉到 `vendor/acu361`，并固定在 commit `f5cd195b03e65f3fb99c383fae91040ee964830c`。重复执行时，如果已经在该 commit 上会直接跳过。
-
-注意：`package.json` 里已经写好了 `dev`、`build`、`test`、`e2e`、`data:build` 等脚本，但对应的文件（`vite.config.ts`、`tsconfig.json`、`src/`、`scripts/build-data.ts`、测试文件）**还不存在**，运行会报错。这些脚本名是预留的约定，接手后按名字补上即可。
 
 ## 目录与文件
 
-| 路径 | 状态 | 说明 |
-| --- | --- | --- |
-| `docs/PRD.md` | 完成 | 产品需求文档，唯一需求依据 |
-| `docs/HANDOFF.md` | 完成 | 本文件 |
-| `package.json` / `package-lock.json` | 完成 | 依赖已装好，版本见下文 |
-| `scripts/fetch-acu361.mjs` | 完成 | 拉取固定版本的 Acu361 到 `vendor/acu361` |
-| `scripts/lib/glb.ts` | 完成（未测） | 自写的 GLB 读取器，只支持 Acu361 原始文件的格式（未压缩、float32 顶点、uint32 索引、无节点变换） |
-| `vendor/acu361/` | 拉取生成 | 不提交到 git，用 `npm run data:fetch` 重新生成 |
-| `data/authored/points/g1.json`～`g4.json` | AI 草稿 | 361 个经穴的中文临床文字 |
-| `data/authored/points/_codes_g*.txt` | 中间文件 | 给起草用的穴位编号清单，可删除 |
-| `data/authored/extra-points.json` | AI 草稿 | 50 个经外奇穴 |
-| `data/authored/vessels.json` | AI 草稿 | 冲、带、阴跷、阳跷、阴维、阳维六脉的示意路径 |
-
-### 已安装的主要依赖
-
-- 运行时：react 19、react-dom 19、three 0.180、@react-three/fiber 9、@react-three/drei 10、zustand 5、dexie 4、dexie-react-hooks、radix-ui、lucide-react、sonner、clsx、tailwind-merge、class-variance-authority、workbox-window。
-- 开发：vite 7、@vitejs/plugin-react 5（6.x 要求 vite 8，所以锁在 5）、tailwindcss 4 + @tailwindcss/vite、tw-animate-css、vite-plugin-pwa 2、vitest 4、@playwright/test、fake-indexeddb、tsx、typescript 5.9、gltfpack 1.3、meshoptimizer 1.3。
-- shadcn/ui 还没有初始化（`components.json` 未生成）。
+| 路径 | 说明 |
+| --- | --- |
+| `docs/PRD.md` | 产品需求与完整里程碑 |
+| `scripts/fetch-acu361.mjs`、`scripts/fetch-female.mjs` | 获取固定版本的 Acu361 与 HuBMAP 女性体表 |
+| `scripts/build-data.ts` | 合并穴位与页码，生成经络、别名及组合穴索引，校验坐标与路径，压缩模型 |
+| `scripts/lib/glb.ts`、`scripts/lib/skin.ts` | 读写体表网格，计算皮面投影与示意路径 |
+| `scripts/lib/body-variants.ts`、`scripts/lib/landmark-map.ts` | 拟合骨度标志点，构建女性和中性图层及对应穴位、循行走线 |
+| `data/authored/female-landmarks.json` | 女性参考体表的对应标志点，坐标以毫米保存 |
+| `data/authored/points/g1.json`～`g4.json` | 361 个 Acu361 经穴的中文临床草稿 |
+| `data/authored/extra-points.json`、`data/authored/vessels.json` | 经外奇穴和六条奇经的草稿 |
+| `data/authored/standard-pages.json` | 两份国标的定位条目印刷页码及 PDF 页码偏移 |
+| `src/features/atlas/` | 图谱页面、3D 场景、静态数据接口、设置和检索 |
+| `src/features/simulation/` | 模拟针刺面板、3D 针具与动画、会话和计时逻辑 |
+| `src/features/plans/` | 方案导入与复核、单侧判定、方案执行与 IndexedDB 读写 |
+| `src/features/records/` | 治疗记录、实际时长计算、版本化备份与清空 |
+| `src/features/pwa/` | 安装入口、应用更新提示与全部模型离线下载 |
+| `tests/` | 图谱数据和检索单测，桌面、iPad、手机浏览器测试 |
+| `LICENSES.md` | 数据、人体模型和展示衣物署名与许可 |
 
 ## 数据源：Acu361
 
 - 仓库：<https://github.com/Elwyn921/Acu361>，数据 CC BY-SA 4.0，代码 MIT。
 - 内容：361 个 WHO 经穴共 670 个点（309 个双侧穴 × 左右 + 52 个正中穴），14 条经脉的皮面走线，27 条骨度尺和 19 个体表标志点，以及 Z-Anatomy 男性模型的 7 个图层（皮肤、骨骼、韧带、肌肉、内脏、血管、神经），原始文件共约 60 MB。
 - **坐标系**：单位毫米；**+x 指向患者身体左侧**，+y 向上（脚底 y=0，身高 1709.5 mm），+z 指向前方（人体面向 +z）。渲染时需要换算成米（÷1000）。屏幕左右与患者左右的对应关系由这个坐标系决定，PRD 要求界面始终标出患者左右。
-- 点 id 形如 `LU1_L`、`LU1_R`、`GV20_M`。
+- 点 id 形如 `LU1_L`、`LU1_R`、`GV20_M`。迎香的 Acu361 id 随经脉交叉到对侧，图谱详情按坐标的实际患者体侧标注；上游路径分侧保留。
 - 关键文件：`data/points.json`（字段 `pos`、`nearest_bone`、`bone_distance_mm`），`data/meridians.json`（每条经脉分左右，每段有 `codes`、`knots`、`points`，已经贴着皮面偏移 1.2 mm），`data/rulers.json`（`landmarks` 和 `rulers`），`schema/glb_conventions.md`（模型格式说明，必读）。
 - Acu361 自带的网站代码（`site/`）里有可参考的做法：用 gltfpack 做 meshopt 压缩（参数 `-cc -ce ext -vp 16 -kn -ke`）、给男性模型加一件遮挡生殖器的“衣服”（`display/garment.glb`）、隐藏生殖器相关的内部结构等。
-- **注意**：开发环境的自动安全检查拒绝了直接运行 Acu361 仓库里的脚本（`site/scripts/*.mjs`），所以项目里改用自写的 `scripts/lib/glb.ts`。如需复用 Acu361 的 MIT 代码，应先审阅再复制到本仓库，并在许可证清单里注明。
+- **注意**：开发环境的自动安全检查拒绝了直接运行 Acu361 仓库里的脚本（`site/scripts/*.mjs`），所以项目里改用自写的 `scripts/lib/glb.ts`。现有构建仅运行本仓库的构建脚本和 npm 依赖中的 gltfpack。页面使用 Acu361 展示衣物，并裁去衣物下的显示皮肤三角面。
 
-GB/T 40997-2021（经外奇穴）的原文 PDF 可以在上海中医药大学网站找到：<https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf>。GB/T 12346-2021（经穴）的原文还没有取得，“国标页码来源”字段目前无数据。
+国标定位条目已对照 [GB/T 12346—2021](https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf) 和 [GB/T 40997—2021](https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf) 的印刷页码。印堂坐标采用 Acu361 的眉间标志点。362 个经穴和 47 个经外奇穴链接到各自的定位页。
+
+## 女性和中性人体
+
+- 女性体表来自 HuBMAP 的 *3D Reference Organ for Skin, Female v1.3*。模型统一为毫米、脚底在 `y = 0` 的 Acu361 朝向。[参考体表及授权](https://doi.org/10.48539/HBM466.LKPQ.876)
+- 构建使用髌骨、内外踝、腋纹、乳突等骨度标志点以及若干体表穴位拟合 3D 薄板样条，再将经穴和循行线投影到目标皮面。标志点由模型目测配对，目前属于近似定位。女性肌肉和骨骼来自 Acu361，使用相同变换作为配准示意。
+- 中性人体使用 Acu361 的调整比例版本，去除外生殖器区域的可见皮肤三角面，穿着同源展示衣物。中性穴位和走线投影到调整后的体表或衣物表面。
+- `atlas.v1.json` 保留男性点位和走线。两个 `body-*.v1.json` 提供对应体表的毫米坐标、走线和身高，切换模型时按需读取。三种人体共用穴位编号、临床资料和患者左右定义。
+
+## 模拟针刺
+
+- 在穴位详情打开“模拟针刺”，确认人体和体侧，再选择针径、针长和刺法预设，填写夹角、切面转向、沿针深度及可选的单针留针时长。
+- 数据构建从三个模型的体表网格提取单位法线。角度以皮面为基准，转向在切面内计算。绘图使用固定比例 1 模型寸 = 25 mm。穴位参考上限及风险标签来自待复核的资料。
+- 进针后可播放提插、捻转、补法和泻法的示意动画。每枚针绑定原人体和体侧，切换模型时保留会话。可从列表定位对应的针。
+- 单针留针从进针动画结束计起。全局计时单独启动，两类计时均以各自截止时间计算，并在模型区显示到时提醒。逐根起针保留其他针和全局计时，全部起针同时清空全局计时。刷新页面开始新的模拟会话。
+
+## 方案库与执行
+
+- 右上角打开“方案库”。可新建、编辑、排序、复制和删除本地方案，载入四份内置示例，也可粘贴或选择 JSON 和纯文本。版本 1 JSON 保留完整方案，纯文本包含方案名、穴位顺序和侧别。
+- 未识别、同名歧义、否定词、重复和待复核自定义穴都在保存前处理。用户可选择候选、替换、移除或确认保留。腹五针在运行时按中脘、关元、左天枢、右天枢、气海展开。
+- 进入执行时选择患者性别与时段，未单独配置的条目使用本次填写的模拟针具参数。支持单步、自动播放、暂停、跳过及临时改侧。方案和执行快照保存在 IndexedDB 的 `plans` 和 `runs` 表，侧别设置保存在现有本地设置中。执行快照包含原定侧别、每次改侧、实际进针和跳过状态，可供 M5 使用。
+- 自动播放在对应模型就绪后运行，结束后可转到留针和起针面板。刷新页面会关闭当前执行视图，已写入的快照保留。
+
+## 治疗记录和 PWA
+
+- 进度面板中的「生成治疗记录」以已结束执行为来源，保留方案快照和实际进针体侧，跳过的步骤不进入实际取穴。单针时长从进针动画末尾起算，至起针为止。全量起针时间齐备时，用最长单针时长预填。旧 M4 执行和缺少起针时间的执行可手填总时长。
+- IndexedDB 从版本 1 升级到版本 2，原有方案和执行快照一并保留。版本 1 JSON 本地备份包含治疗记录、方案、执行、起针时间与设置。清空以一个数据库事务删除数据，界面重置设置和当前模拟。数据库版本标记阻止旧模拟会话后续写回。用户数据随浏览器站点地址保存。
+- 生产版 PWA 提供安装清单和 192/512 图标。页脚可主动下载全部 11 个模型。应用更新由用户选择刷新，已保存的本地记录留在 IndexedDB。
+- `npm run e2e:pwa` 通过生产预览验证 Chromium 安装条件、离线模型下载、断网切换图层与访问记录。方案导入至记录生成的 Playwright 流程覆盖桌面、iPad 和手机视口。香港服务器静态部署步骤见 [README](../README.md)。
 
 ## 已起草的数据格式
 
@@ -87,7 +110,7 @@ GB/T 40997-2021（经外奇穴）的原文 PDF 可以在上海中医药大学网
 
 ### 经外奇穴（`data/authored/extra-points.json`）
 
-50 个，定位文字依据 GB/T 40997-2021。去掉了口鼻腔内的穴（内迎香、聚泉、海泉、金津、玉液），印堂不在这里（按国标作为督脉 GV24+ 单独处理，**还没有做**）。下极俞、腰奇已被 GB/T 40997 删除，三角灸不在国标中，这三个按教材保留并在文字中注明。没有国标编号的穴位用了自定义 id，例如 `EX-HN-Anmian`。
+50 个，定位文字依据 GB/T 40997-2021。去掉了口鼻腔内的穴（内迎香、聚泉、海泉、金津、玉液），印堂按国标作为督脉 GV24+ 生成。下极俞、腰奇已被 GB/T 40997 删除，三角灸不在国标中，这三个按教材保留并在文字中注明。没有国标编号的穴位用了自定义 id，例如 `EX-HN-Anmian`。
 
 每个穴位有一个 `recipe` 字段，用于计算 3D 位置：
 
@@ -117,35 +140,23 @@ GB/T 40997-2021（经外奇穴）的原文 PDF 可以在上海中医药大学网
   - 孕妇（pregnancy）：八髎（BL31～BL34）、CV1～CV7、KI11～KI15。
   - 血管（vessel）：SI17、LI13、LI18、LR10～LR12、CV22 天突、BL40。另外 TE22 的文字提到避开动脉但没有打血管标签。
   - 内脏（viscera）：ST19～ST21、GV1 长强、CV14、CV15、LR13、KI21、GB24。
-- **不针或以灸为主的穴位**：ST17 乳中、CV8 神阙，以及经外奇穴中的肘尖、大骨空、小骨空、内踝尖、外踝尖、三角灸，参考深度存为 `[0, 0]`。`method` 字段没有“灸”这一选项，暂时填的是最接近的针法，需要扩展数据结构。
+- **不针或以灸为主的穴位**：ST17 乳中、CV8 神阙，以及经外奇穴中的肘尖、大骨空、小骨空、内踝尖、外踝尖、三角灸，参考深度存为 `[0, 0]`。构建时将这些记录输出为“不针刺”，深度置空。
 - **不确定的别名**（举例）：SI1 小吉、SI18 兑骨、BL2 员在/始光、BL52 精宫、CV5 石门的利机/精露/丹田、GV1 长强、GV15 哑门、CV24 承浆、CV23 廉泉、LR6 中都、LR5 蠡沟、LR13 章门、KI2、KI3、KI7、KI12～KI14、PC2、PC8、TE4、TE6、TE18、LU9、LI3、LI5、ST9、SP8。
 - **交会穴标签不完整**：只标了有把握的，GV2、CV18～CV21 等未标；胆经头部的 GB16～GB19 可能标多了。
 - **定位措辞待核对**：BL9、GB4～GB6、GB10～GB11、GB31、GB32、SP13、SP14。
 
-## 尚未开始的工作（按建议顺序）
+## 待验收
 
-1. **补齐脚手架（M0）**：`vite.config.ts`（含 react、tailwind、vite-plugin-pwa 插件）、`tsconfig.json`、`index.html`、`src/main.tsx`、Tailwind 主题（米白/墨黑底、朱砂和青绿点缀、衬线标题、深浅色）、初始化 shadcn/ui、`.claude/launch.json`（如在 Claude 桌面版里预览）。
-2. **数据构建脚本 `scripts/build-data.ts`**（对应 `npm run data:build`）：
-   - 合并 Acu361 坐标与 `data/authored` 文字，生成带版本号的 JSON 到 `public/data/`。
-   - 用 gltfpack 压缩模型到 `public/models/`（PRD 要求 Draco 或 meshopt）。
-   - 计算经外奇穴坐标并投影到皮肤。
-   - 生成别名索引，加入 PRD 要求的“阴陵穴→阴陵泉”、组合穴“腹五针”（中脘、关元、左天枢、右天枢、气海）、待复核的自定义穴“大鱼际穴”。
-   - 数据完整性检查：362 穴都有坐标、坐标在皮面容差内、经脉走线连续、别名不冲突（PRD“测试与验收”第一条）。
-3. **纯逻辑模块和单元测试（M4 的核心，可先做）**：方案文本解析器、单侧规则、穴位搜索（中文名、拼音、编号、别名）。PRD 已给出 4 个示例方案和完整的测试清单，可以直接写成 Vitest 用例。
-4. **3D 场景（M1）**：男性模型、图层开关、四个预设视角、患者左右标注、经脉和穴位显示、穴位详情面板。
-5. **女性和中性模型（M2）**：见下方“待决定事项”。
-6. **模拟针刺（M3）**、**方案库与执行（M4）**、**治疗记录与 PWA（M5）**。
-7. **许可证清单**：`LICENSES.md` 或 `ATTRIBUTIONS.md`，至少写明 Acu361（CC BY-SA 4.0 / MIT）、Z-Anatomy（CC BY-SA 4.0）、BodyParts3D（CC BY-SA 2.1 JP）。因为数据是 CC BY-SA，衍生数据也要按同一许可发布。
-8. **端到端测试**：Playwright，桌面、iPad、手机三种视口截图。
+本机 Chromium 生产预览用三个全新浏览器上下文测到默认模型定位按钮可用耗时 1.02–1.11 秒，供回归比较。
+
+- 在指定中端设备上测量首屏可交互时间和 3D 帧率。部署后在正式 HTTPS 域名复核安装及离线缓存。
 
 ## 待决定事项
 
-- **女性和中性人体模型**：Acu361 只有男性模型。需要找一个许可证兼容（CC BY-SA 或更宽松）的女性模型；或者先把男性网格变形作为占位，所有穴位标为“近似位置”。需要项目负责人决定。
-- **参考项目的许可证**：PRD 提到的 rsorero/meridian-map-3d 和 aurozenai/XUANJINGLUO 在 GitHub 上没有声明许可证，JICio/tcm-3d 的许可证是 NOASSERTION（未识别）。在没有明确许可前，只能参考交互思路，**不能复制代码或模型**。
-- **GB/T 12346-2021 原文**：PRD 要求详情里显示“国标页码来源”，需要取得原文才能填写。
+- **参考项目的许可证**：PRD 提到的 rsorero/meridian-map-3d 和 aurozenai/XUANJINGLUO 尚无明确代码或模型使用许可，JICio/tcm-3d 的许可证为 NOASSERTION。可以参考交互思路。
 
 ## 注意事项
 
 - `vendor/` 和 `node_modules/` 不要提交，已写入 `.gitignore`。
 - 起草数据的过程中用过 `/tmp` 下的临时目录，里面的东西都不是项目的一部分，可以忽略。
-- 临床内容一律视为待复核；界面上要按 PRD 第 8 条固定显示安全声明。
+- 临床内容仍须针灸师复核。界面固定显示 PRD 第 8 条规定的安全声明。
