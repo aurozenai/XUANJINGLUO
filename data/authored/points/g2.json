@@ -1,0 +1,2313 @@
+[
+ {
+  "code": "HT1",
+  "location": "在腋区，腋窝中央，腋动脉搏动处。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "避开腋动脉，直刺或斜刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [
+   "避开腋动脉，不宜大幅度提插"
+  ],
+  "danger": "vessel",
+  "indications": [
+   "心痛、心悸",
+   "肩臂疼痛、上肢不遂",
+   "胁肋疼痛",
+   "瘰疬",
+   "腋臭"
+  ]
+ },
+ {
+  "code": "HT2",
+  "location": "在臂前区，肘横纹上3寸，肱二头肌的内侧沟中。",
+  "cun": "肘横纹上3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、振寒",
+   "胁痛",
+   "肩臂疼痛"
+  ]
+ },
+ {
+  "code": "HT3",
+  "location": "在肘前区，横平肘横纹，肱骨内上髁前缘。",
+  "cun": "",
+  "aliases": [
+   "曲节"
+  ],
+  "special": [
+   "合穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "心痛、癔症",
+   "肘臂挛痛、臂麻手颤",
+   "头项痛、腋胁痛",
+   "瘰疬"
+  ]
+ },
+ {
+  "code": "HT4",
+  "location": "在前臂前区，腕掌侧远端横纹上1.5寸，尺侧腕屈肌腱的桡侧缘。",
+  "cun": "腕掌侧远端横纹上1.5寸",
+  "aliases": [],
+  "special": [
+   "经穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [
+   "不可深刺，以免伤及血管和神经；留针时不可做屈腕动作"
+  ],
+  "danger": null,
+  "indications": [
+   "心痛、悲恐善笑",
+   "暴喑",
+   "肘臂挛痛"
+  ]
+ },
+ {
+  "code": "HT5",
+  "location": "在前臂前区，腕掌侧远端横纹上1寸，尺侧腕屈肌腱的桡侧缘。",
+  "cun": "腕掌侧远端横纹上1寸",
+  "aliases": [],
+  "special": [
+   "络穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [
+   "不可深刺，以免伤及血管和神经；留针时不可做屈腕动作"
+  ],
+  "danger": null,
+  "indications": [
+   "心悸、怔忡",
+   "舌强不语、暴喑",
+   "腕臂痛"
+  ]
+ },
+ {
+  "code": "HT6",
+  "location": "在前臂前区，腕掌侧远端横纹上0.5寸，尺侧腕屈肌腱的桡侧缘。",
+  "cun": "腕掌侧远端横纹上0.5寸",
+  "aliases": [],
+  "special": [
+   "郄穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [
+   "不可深刺，以免伤及血管和神经；留针时不可做屈腕动作"
+  ],
+  "danger": null,
+  "indications": [
+   "心痛、惊悸",
+   "骨蒸盗汗",
+   "吐血、衄血"
+  ]
+ },
+ {
+  "code": "HT7",
+  "location": "在腕前区，腕掌侧远端横纹尺侧端，尺侧腕屈肌腱的桡侧缘。",
+  "cun": "",
+  "aliases": [
+   "兑冲",
+   "中都"
+  ],
+  "special": [
+   "输穴",
+   "原穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "心痛、心烦、惊悸、怔忡",
+   "失眠、健忘",
+   "痴呆、癫狂痫",
+   "胸胁痛"
+  ]
+ },
+ {
+  "code": "HT8",
+  "location": "在手掌，横平第5掌指关节近端，第4、5掌骨之间。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "荥穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "心悸、胸痛",
+   "阴痒、阴痛",
+   "痈疡",
+   "小指挛痛、掌中热"
+  ]
+ },
+ {
+  "code": "HT9",
+  "location": "在手指，小指末节桡侧，指甲根角侧上方0.1寸（指寸）。",
+  "cun": "",
+  "aliases": [
+   "经始"
+  ],
+  "special": [
+   "井穴"
+  ],
+  "needling": {
+   "method": "点刺出血",
+   "note": "浅刺0.1寸或点刺出血",
+   "depthCun": [
+    0.1,
+    0.2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "心悸、心痛",
+   "癫狂、昏迷",
+   "热病",
+   "胸胁痛"
+  ]
+ },
+ {
+  "code": "SI1",
+  "location": "在手指，小指末节尺侧，指甲根角侧上方0.1寸（指寸）。",
+  "cun": "",
+  "aliases": [
+   "小吉"
+  ],
+  "special": [
+   "井穴"
+  ],
+  "needling": {
+   "method": "点刺出血",
+   "note": "浅刺0.1寸或点刺出血",
+   "depthCun": [
+    0.1,
+    0.2
+   ]
+  },
+  "cautions": [
+   "孕妇慎用"
+  ],
+  "danger": null,
+  "indications": [
+   "乳痈、乳汁少",
+   "昏迷、热病",
+   "头痛、目翳、咽喉肿痛"
+  ]
+ },
+ {
+  "code": "SI2",
+  "location": "在手指，第5掌指关节尺侧远端赤白肉际凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "荥穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "热病",
+   "乳痈、乳少",
+   "头痛、目痛、耳鸣、咽喉肿痛"
+  ]
+ },
+ {
+  "code": "SI3",
+  "location": "在手内侧，第5掌指关节尺侧近端赤白肉际凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "输穴",
+   "八脉交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸；治手指挛痛可透刺合谷",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头项强痛、腰背痛、手指及肘臂挛痛",
+   "耳聋、目赤",
+   "癫狂痫",
+   "疟疾"
+  ]
+ },
+ {
+  "code": "SI4",
+  "location": "在腕区，第5掌骨底与三角骨之间的赤白肉际凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "原穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "指挛腕痛、头项强痛",
+   "目翳",
+   "黄疸",
+   "热病、疟疾"
+  ]
+ },
+ {
+  "code": "SI5",
+  "location": "在腕后区，尺骨茎突与三角骨之间的凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "经穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "颈颔肿、臂外侧痛、腕痛",
+   "头痛、目眩、耳鸣、耳聋",
+   "热病",
+   "癫狂痫"
+  ]
+ },
+ {
+  "code": "SI6",
+  "location": "在前臂后区，腕背横纹上1寸，尺骨头桡侧凹陷中。",
+  "cun": "腕背横纹上1寸",
+  "aliases": [],
+  "special": [
+   "郄穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "目视不明",
+   "肩、背、肘、臂酸痛",
+   "急性腰痛"
+  ]
+ },
+ {
+  "code": "SI7",
+  "location": "在前臂后区，腕背侧远端横纹上5寸，尺骨尺侧与尺侧腕屈肌之间。",
+  "cun": "腕背侧远端横纹上5寸",
+  "aliases": [],
+  "special": [
+   "络穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、项强、肘臂酸痛",
+   "热病",
+   "癫狂",
+   "疣症"
+  ]
+ },
+ {
+  "code": "SI8",
+  "location": "在肘后区，尺骨鹰嘴与肱骨内上髁之间凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "合穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "肘臂疼痛、麻木",
+   "癫痫"
+  ]
+ },
+ {
+  "code": "SI9",
+  "location": "在肩胛区，肩关节后下方，腋后纹头直上1寸。",
+  "cun": "腋后纹头直上1寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "不宜向胸侧深刺"
+  ],
+  "danger": "lung",
+  "indications": [
+   "肩臂疼痛、上肢不遂",
+   "瘰疬"
+  ]
+ },
+ {
+  "code": "SI10",
+  "location": "在肩胛区，腋后纹头直上，肩胛冈下缘凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~1.5寸",
+   "depthCun": [
+    0.5,
+    1.5
+   ]
+  },
+  "cautions": [
+   "不宜向胸侧深刺"
+  ],
+  "danger": "lung",
+  "indications": [
+   "肩臂疼痛、肩不举",
+   "瘰疬"
+  ]
+ },
+ {
+  "code": "SI11",
+  "location": "在肩胛区，肩胛冈中点与肩胛骨下角连线上1/3与下2/3交点凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~1寸；遇到阻力不可强行进针",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [
+   "遇到阻力不可强行进针"
+  ],
+  "danger": null,
+  "indications": [
+   "肩胛疼痛、肩背部损伤",
+   "乳痈",
+   "气喘"
+  ]
+ },
+ {
+  "code": "SI12",
+  "location": "在肩胛区，肩胛冈中点上方冈上窝中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "肩胛疼痛、上肢酸麻",
+   "咳嗽"
+  ]
+ },
+ {
+  "code": "SI13",
+  "location": "在肩胛区，肩胛冈内侧端上缘凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [
+   "不宜向胸部深刺"
+  ],
+  "danger": "lung",
+  "indications": [
+   "肩胛疼痛、拘挛"
+  ]
+ },
+ {
+  "code": "SI14",
+  "location": "在脊柱区，第1胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及肺脏"
+  ],
+  "danger": "lung",
+  "indications": [
+   "肩背疼痛",
+   "颈项强急"
+  ]
+ },
+ {
+  "code": "SI15",
+  "location": "在脊柱区，第7颈椎棘突下，后正中线旁开2寸。",
+  "cun": "后正中线旁开2寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及肺脏"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘",
+   "肩背疼痛"
+  ]
+ },
+ {
+  "code": "SI16",
+  "location": "在颈部，横平喉结，胸锁乳突肌的后缘。",
+  "cun": "",
+  "aliases": [
+   "窗笼"
+  ],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "耳鸣、耳聋",
+   "咽喉肿痛、暴喑",
+   "颈项强痛"
+  ]
+ },
+ {
+  "code": "SI17",
+  "location": "在颈部，下颌角后方，胸锁乳突肌的前缘凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [
+   "注意避开血管"
+  ],
+  "danger": "vessel",
+  "indications": [
+   "耳鸣、耳聋",
+   "咽喉肿痛",
+   "头痛、颈项强痛"
+  ]
+ },
+ {
+  "code": "SI18",
+  "location": "在面部，颧骨下缘，目外眦直下凹陷中。",
+  "cun": "",
+  "aliases": [
+   "兑骨"
+  ],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸，斜刺或平刺0.5~1寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "口眼㖞斜、眼睑瞤动",
+   "齿痛、面痛",
+   "颊肿"
+  ]
+ },
+ {
+  "code": "SI19",
+  "location": "在面部，耳屏正中与下颌骨髁突之间的凹陷中。",
+  "cun": "",
+  "aliases": [
+   "多所闻"
+  ],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "张口，直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "留针时应保持一定的张口姿势"
+  ],
+  "danger": null,
+  "indications": [
+   "耳鸣、耳聋、聤耳",
+   "齿痛",
+   "癫狂痫"
+  ]
+ },
+ {
+  "code": "BL1",
+  "location": "在面部，目内眦内上方眶内侧壁凹陷中。",
+  "cun": "",
+  "aliases": [
+   "泪孔"
+  ],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "嘱患者闭目，医者押手轻推眼球向外侧固定，刺手缓慢进针，紧靠眶缘直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [
+   "不捻转、不提插（或只轻微捻转和提插）",
+   "出针后按压针孔片刻，以防出血",
+   "禁灸"
+  ],
+  "danger": "eye",
+  "indications": [
+   "目赤肿痛、流泪、视物不明、目眩",
+   "近视、夜盲、色盲",
+   "急性腰扭伤",
+   "心悸、怔忡"
+  ]
+ },
+ {
+  "code": "BL2",
+  "location": "在面部，眉头凹陷中，额切迹处。",
+  "cun": "",
+  "aliases": [
+   "员在",
+   "始光"
+  ],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "可向眉中或眼眶内缘平刺或斜刺0.3~0.5寸，或直刺0.2~0.3寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [
+   "禁灸"
+  ],
+  "danger": null,
+  "indications": [
+   "头痛、眉棱骨痛",
+   "眼睑瞤动、眼睑下垂、口眼㖞斜",
+   "目视不明、流泪、目赤肿痛",
+   "呃逆"
+  ]
+ },
+ {
+  "code": "BL3",
+  "location": "在头部，额切迹直上入发际0.5寸。",
+  "cun": "入发际0.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、目眩",
+   "鼻塞、鼻衄",
+   "癫痫"
+  ]
+ },
+ {
+  "code": "BL4",
+  "location": "在头部，前发际正中直上0.5寸，旁开1.5寸。",
+  "cun": "前发际正中直上0.5寸，旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、目眩",
+   "鼻塞、鼻衄"
+  ]
+ },
+ {
+  "code": "BL5",
+  "location": "在头部，前发际正中直上1寸，旁开1.5寸。",
+  "cun": "前发际正中直上1寸，旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、目眩",
+   "癫痫"
+  ]
+ },
+ {
+  "code": "BL6",
+  "location": "在头部，前发际正中直上2.5寸，旁开1.5寸。",
+  "cun": "前发际正中直上2.5寸，旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、目眩",
+   "鼻塞",
+   "热病"
+  ]
+ },
+ {
+  "code": "BL7",
+  "location": "在头部，前发际正中直上4寸，旁开1.5寸。",
+  "cun": "前发际正中直上4寸，旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、眩晕",
+   "鼻塞、鼻衄、鼻渊"
+  ]
+ },
+ {
+  "code": "BL8",
+  "location": "在头部，前发际正中直上5.5寸，旁开1.5寸。",
+  "cun": "前发际正中直上5.5寸，旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头晕",
+   "目视不明、耳鸣",
+   "癫狂痫"
+  ]
+ },
+ {
+  "code": "BL9",
+  "location": "在头部，横平枕外隆凸上缘，后发际正中旁开1.3寸。",
+  "cun": "后发际正中旁开1.3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "平刺",
+   "note": "平刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头项痛、目痛",
+   "鼻塞"
+  ]
+ },
+ {
+  "code": "BL10",
+  "location": "在颈后区，横平第2颈椎棘突上际，斜方肌外缘凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不可向内上方深刺，以免伤及延髓"
+  ],
+  "danger": "medulla",
+  "indications": [
+   "后头痛、项强、肩背腰痛",
+   "鼻塞",
+   "目痛",
+   "癫狂痫",
+   "热病"
+  ]
+ },
+ {
+  "code": "BL11",
+  "location": "在脊柱区，第1胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "八会穴",
+   "交会穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、发热",
+   "项强、肩背痛"
+  ]
+ },
+ {
+  "code": "BL12",
+  "location": "在脊柱区，第2胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [
+   "热府"
+  ],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "感冒、咳嗽、发热、头痛",
+   "项强、胸背痛"
+  ]
+ },
+ {
+  "code": "BL13",
+  "location": "在脊柱区，第3胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘、咯血",
+   "骨蒸潮热、盗汗",
+   "鼻塞",
+   "皮肤瘙痒、瘾疹"
+  ]
+ },
+ {
+  "code": "BL14",
+  "location": "在脊柱区，第4胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "心痛、心悸",
+   "咳嗽、胸闷",
+   "呕吐"
+  ]
+ },
+ {
+  "code": "BL15",
+  "location": "在脊柱区，第5胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "心痛、惊悸",
+   "失眠、健忘、癫痫",
+   "咳嗽、吐血",
+   "盗汗、梦遗"
+  ]
+ },
+ {
+  "code": "BL16",
+  "location": "在脊柱区，第6胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "心痛、胸闷",
+   "腹痛、腹胀、肠鸣、呃逆",
+   "寒热"
+  ]
+ },
+ {
+  "code": "BL17",
+  "location": "在脊柱区，第7胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "八会穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "呕吐、呃逆、气喘",
+   "吐血",
+   "贫血",
+   "瘾疹、皮肤瘙痒",
+   "潮热、盗汗"
+  ]
+ },
+ {
+  "code": "BL18",
+  "location": "在脊柱区，第9胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "黄疸、胁痛",
+   "目赤、目视不明、夜盲、迎风流泪",
+   "癫狂痫",
+   "脊背痛",
+   "吐血"
+  ]
+ },
+ {
+  "code": "BL19",
+  "location": "在脊柱区，第10胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "黄疸、口苦、胁痛",
+   "肺痨、潮热"
+  ]
+ },
+ {
+  "code": "BL20",
+  "location": "在脊柱区，第11胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "腹胀、纳呆、呕吐、腹泻、痢疾",
+   "便血、水肿",
+   "多食善饥、身体消瘦",
+   "背痛"
+  ]
+ },
+ {
+  "code": "BL21",
+  "location": "在脊柱区，第12胸椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "胃脘痛、呕吐、腹胀、肠鸣",
+   "多食善饥、身体消瘦"
+  ]
+ },
+ {
+  "code": "BL22",
+  "location": "在脊柱区，第1腰椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "肠鸣、腹胀、呕吐、腹泻、痢疾",
+   "小便不利、水肿",
+   "腰背强痛"
+  ]
+ },
+ {
+  "code": "BL23",
+  "location": "在脊柱区，第2腰椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头晕、耳鸣、耳聋、腰酸痛",
+   "遗尿、遗精、阳痿、早泄、不育",
+   "月经不调、带下、不孕",
+   "消渴"
+  ]
+ },
+ {
+  "code": "BL24",
+  "location": "在脊柱区，第3腰椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~1寸",
+   "depthCun": [
+    0.5,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "肠鸣、腹胀",
+   "痛经",
+   "腰痛"
+  ]
+ },
+ {
+  "code": "BL25",
+  "location": "在脊柱区，第4腰椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.8~1.2寸",
+   "depthCun": [
+    0.8,
+    1.2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰腿痛",
+   "腹胀、腹泻、便秘"
+  ]
+ },
+ {
+  "code": "BL26",
+  "location": "在脊柱区，第5腰椎棘突下，后正中线旁开1.5寸。",
+  "cun": "后正中线旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.8~1.2寸",
+   "depthCun": [
+    0.8,
+    1.2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腹胀、泄泻",
+   "腰骶痛",
+   "小便频数或不利、遗尿"
+  ]
+ },
+ {
+  "code": "BL27",
+  "location": "在骶区，横平第1骶后孔，骶正中嵴旁开1.5寸。",
+  "cun": "骶正中嵴旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.8~1寸",
+   "depthCun": [
+    0.8,
+    1
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "遗精、遗尿、尿血、尿痛、带下",
+   "腹泻、痢疾",
+   "疝气",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL28",
+  "location": "在骶区，横平第2骶后孔，骶正中嵴旁开1.5寸。",
+  "cun": "骶正中嵴旁开1.5寸",
+  "aliases": [],
+  "special": [
+   "背俞穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺或斜刺0.8~1.2寸",
+   "depthCun": [
+    0.8,
+    1.2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "小便不利、遗尿",
+   "腰骶痛",
+   "腹泻、便秘"
+  ]
+ },
+ {
+  "code": "BL29",
+  "location": "在骶区，横平第3骶后孔，骶正中嵴旁开1.5寸。",
+  "cun": "骶正中嵴旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腹泻",
+   "疝气",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL30",
+  "location": "在骶区，横平第4骶后孔，骶正中嵴旁开1.5寸。",
+  "cun": "骶正中嵴旁开1.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "遗尿、遗精",
+   "月经不调、带下",
+   "疝气",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL31",
+  "location": "在骶区，正对第1骶后孔中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "孕妇慎用"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "大小便不利",
+   "月经不调、带下、阴挺",
+   "遗精、阳痿",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL32",
+  "location": "在骶区，正对第2骶后孔中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "孕妇慎用"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "月经不调、痛经、带下",
+   "小便不利",
+   "遗精、阳痿",
+   "疝气",
+   "腰骶痛、下肢痿痹"
+  ]
+ },
+ {
+  "code": "BL33",
+  "location": "在骶区，正对第3骶后孔中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "孕妇慎用"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "便秘、腹泻",
+   "小便不利",
+   "月经不调、带下",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL34",
+  "location": "在骶区，正对第4骶后孔中。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "孕妇慎用"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "腹痛、便秘",
+   "小便不利",
+   "带下",
+   "腰骶痛"
+  ]
+ },
+ {
+  "code": "BL35",
+  "location": "在骶区，尾骨端旁开0.5寸。",
+  "cun": "尾骨端旁开0.5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "痔疾、便血、泄泻",
+   "阳痿",
+   "带下"
+  ]
+ },
+ {
+  "code": "BL36",
+  "location": "在股后区，臀沟的中点。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~2寸",
+   "depthCun": [
+    1,
+    2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰、骶、臀、股部疼痛",
+   "痔疾"
+  ]
+ },
+ {
+  "code": "BL37",
+  "location": "在股后区，臀沟下6寸，股二头肌与半腱肌之间。",
+  "cun": "臀沟下6寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~2寸",
+   "depthCun": [
+    1,
+    2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰痛",
+   "下肢痿痹"
+  ]
+ },
+ {
+  "code": "BL38",
+  "location": "在膝后区，腘横纹上1寸，股二头肌腱的内侧缘。",
+  "cun": "腘横纹上1寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "股腘部疼痛、麻木",
+   "便秘"
+  ]
+ },
+ {
+  "code": "BL39",
+  "location": "在膝部，腘横纹上，股二头肌腱的内侧缘。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "下合穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腹满、小便不利",
+   "腰脊强痛、腿足挛痛"
+  ]
+ },
+ {
+  "code": "BL40",
+  "location": "在膝后区，腘横纹中点。",
+  "cun": "",
+  "aliases": [
+   "血郄",
+   "腘中"
+  ],
+  "special": [
+   "合穴",
+   "下合穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸，或用三棱针点刺腘静脉出血",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [
+   "针刺不宜过快、过强、过深，以免损伤血管和神经"
+  ],
+  "danger": "vessel",
+  "indications": [
+   "腰背痛、下肢痿痹",
+   "腹痛、急性吐泻",
+   "小便不利、遗尿",
+   "丹毒、皮肤瘙痒、疔疮"
+  ]
+ },
+ {
+  "code": "BL41",
+  "location": "在脊柱区，第2胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "颈项强痛、肩背拘急",
+   "肘臂麻木"
+  ]
+ },
+ {
+  "code": "BL42",
+  "location": "在脊柱区，第3胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘、肺痨",
+   "项强、肩背痛"
+  ]
+ },
+ {
+  "code": "BL43",
+  "location": "在脊柱区，第4胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸；此穴多用灸法",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘、肺痨",
+   "健忘、遗精、盗汗",
+   "羸瘦、虚劳",
+   "肩胛痛"
+  ]
+ },
+ {
+  "code": "BL44",
+  "location": "在脊柱区，第5胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘、胸闷",
+   "心痛、心悸",
+   "脊背强痛"
+  ]
+ },
+ {
+  "code": "BL45",
+  "location": "在脊柱区，第6胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "咳嗽、气喘",
+   "疟疾、热病",
+   "肩背痛"
+  ]
+ },
+ {
+  "code": "BL46",
+  "location": "在脊柱区，第7胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "胸闷、嗳气、呕吐",
+   "脊背强痛"
+  ]
+ },
+ {
+  "code": "BL47",
+  "location": "在脊柱区，第9胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "胸胁痛、背痛",
+   "呕吐、腹泻"
+  ]
+ },
+ {
+  "code": "BL48",
+  "location": "在脊柱区，第10胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "肠鸣、腹痛、腹泻",
+   "黄疸",
+   "消渴"
+  ]
+ },
+ {
+  "code": "BL49",
+  "location": "在脊柱区，第11胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "腹胀、肠鸣、呕吐、腹泻"
+  ]
+ },
+ {
+  "code": "BL50",
+  "location": "在脊柱区，第12胸椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "不宜深刺，以免伤及内部重要脏器"
+  ],
+  "danger": "lung",
+  "indications": [
+   "胃脘痛、腹胀、小儿食积",
+   "水肿",
+   "背脊痛"
+  ]
+ },
+ {
+  "code": "BL51",
+  "location": "在脊柱区，第1腰椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腹痛、痞块、便秘",
+   "乳疾"
+  ]
+ },
+ {
+  "code": "BL52",
+  "location": "在脊柱区，第2腰椎棘突下，后正中线旁开3寸。",
+  "cun": "后正中线旁开3寸",
+  "aliases": [
+   "精宫"
+  ],
+  "special": [],
+  "needling": {
+   "method": "斜刺",
+   "note": "斜刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "遗精、阳痿",
+   "小便不利、水肿",
+   "腰脊强痛"
+  ]
+ },
+ {
+  "code": "BL53",
+  "location": "在骶区，横平第2骶后孔，骶正中嵴旁开3寸。",
+  "cun": "骶正中嵴旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "肠鸣、腹胀、便秘",
+   "癃闭",
+   "腰脊强痛"
+  ]
+ },
+ {
+  "code": "BL54",
+  "location": "在骶区，横平第4骶后孔，骶正中嵴旁开3寸。",
+  "cun": "骶正中嵴旁开3寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1.5~2寸",
+   "depthCun": [
+    1.5,
+    2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰骶痛、下肢痿痹",
+   "小便不利",
+   "便秘、痔疾",
+   "阴痛"
+  ]
+ },
+ {
+  "code": "BL55",
+  "location": "在小腿后区，腘横纹下2寸，腓肠肌内、外侧头之间。",
+  "cun": "腘横纹下2寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~2寸",
+   "depthCun": [
+    1,
+    2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰脊强痛、下肢痿痹",
+   "疝气",
+   "崩漏"
+  ]
+ },
+ {
+  "code": "BL56",
+  "location": "在小腿后区，腘横纹下5寸，腓肠肌两肌腹之间。",
+  "cun": "腘横纹下5寸",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰腿拘急、疼痛",
+   "痔疾"
+  ]
+ },
+ {
+  "code": "BL57",
+  "location": "在小腿后区，腓肠肌两肌腹与肌腱交角处。",
+  "cun": "",
+  "aliases": [],
+  "special": [],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~2寸",
+   "depthCun": [
+    1,
+    2
+   ]
+  },
+  "cautions": [
+   "不宜作过强的刺激，以免引起腓肠肌痉挛"
+  ],
+  "danger": null,
+  "indications": [
+   "腰腿拘急、疼痛",
+   "痔疾、便秘",
+   "腹痛、疝气"
+  ]
+ },
+ {
+  "code": "BL58",
+  "location": "在小腿后区，昆仑直上7寸，腓肠肌外下缘与跟腱移行处。",
+  "cun": "昆仑直上7寸",
+  "aliases": [],
+  "special": [
+   "络穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺1~1.5寸",
+   "depthCun": [
+    1,
+    1.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、目眩",
+   "腰腿疼痛",
+   "痔疾",
+   "鼻塞、鼻衄"
+  ]
+ },
+ {
+  "code": "BL59",
+  "location": "在小腿后区，昆仑直上3寸，腓骨与跟腱之间。",
+  "cun": "昆仑直上3寸",
+  "aliases": [],
+  "special": [
+   "郄穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.8~1.2寸",
+   "depthCun": [
+    0.8,
+    1.2
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "腰骶痛、下肢痿痹、外踝肿痛",
+   "头痛"
+  ]
+ },
+ {
+  "code": "BL60",
+  "location": "在踝区，外踝尖与跟腱之间的凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "经穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.5~0.8寸",
+   "depthCun": [
+    0.5,
+    0.8
+   ]
+  },
+  "cautions": [
+   "孕妇禁用，经期慎用"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "后头痛、项强、腰骶疼痛、足踝肿痛",
+   "癫痫",
+   "滞产"
+  ]
+ },
+ {
+  "code": "BL61",
+  "location": "在跟区，昆仑直下，跟骨外侧，赤白肉际处。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "下肢痿痹、足跟痛",
+   "癫痫"
+  ]
+ },
+ {
+  "code": "BL62",
+  "location": "在踝区，外踝尖直下，外踝下缘与跟骨之间凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "八脉交会穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、眩晕",
+   "癫狂痫、失眠",
+   "腰腿酸痛",
+   "目赤痛、眼睑下垂"
+  ]
+ },
+ {
+  "code": "BL63",
+  "location": "在足背，外踝前缘直下，第5跖骨粗隆后方，骰骨下缘凹陷中。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "郄穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、癫痫、小儿惊风",
+   "腰痛、下肢痿痹、外踝痛"
+  ]
+ },
+ {
+  "code": "BL64",
+  "location": "在跖区，第5跖骨粗隆前下方，赤白肉际处。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "原穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、项强、目翳",
+   "癫痫",
+   "腰痛"
+  ]
+ },
+ {
+  "code": "BL65",
+  "location": "在跖区，第5跖趾关节的近端，赤白肉际处。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "输穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.3~0.5寸",
+   "depthCun": [
+    0.3,
+    0.5
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、项强、目眩",
+   "癫狂",
+   "腰腿痛"
+  ]
+ },
+ {
+  "code": "BL66",
+  "location": "在足趾，第5跖趾关节的远端，赤白肉际处。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "荥穴"
+  ],
+  "needling": {
+   "method": "直刺",
+   "note": "直刺0.2~0.3寸",
+   "depthCun": [
+    0.2,
+    0.3
+   ]
+  },
+  "cautions": [],
+  "danger": null,
+  "indications": [
+   "头痛、项强",
+   "鼻衄",
+   "癫狂"
+  ]
+ },
+ {
+  "code": "BL67",
+  "location": "在足趾，小趾末节外侧，趾甲根角侧后方0.1寸（指寸）。",
+  "cun": "",
+  "aliases": [],
+  "special": [
+   "井穴"
+  ],
+  "needling": {
+   "method": "点刺出血",
+   "note": "浅刺0.1寸；胎位不正用灸法",
+   "depthCun": [
+    0.1,
+    0.2
+   ]
+  },
+  "cautions": [
+   "孕妇禁针"
+  ],
+  "danger": "pregnancy",
+  "indications": [
+   "胎位不正、滞产",
+   "头痛、目痛",
+   "鼻塞、鼻衄"
+  ]
+ }
+]
