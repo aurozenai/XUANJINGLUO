@@ -1,0 +1,54 @@
+{
+  "meridian": {
+    "standard": "GB/T 12346—2021",
+    "url": "https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf",
+    "pdfPageOffset": 6,
+    "pages": {
+      "8": ["LU1", "LU2", "LU3", "LU4", "LU5", "LU6", "LU7"],
+      "9": ["LU8", "LU9", "LU10", "LU11", "LI1", "LI2", "LI3", "LI4", "LI5", "LI6", "LI7"],
+      "10": ["LI8", "LI9", "LI10", "LI11", "LI12", "LI13", "LI14", "LI15", "LI16", "LI17", "LI18", "LI19"],
+      "11": ["LI20", "ST1", "ST2", "ST3", "ST4", "ST5", "ST6", "ST7", "ST8", "ST9", "ST10", "ST11"],
+      "12": ["ST12", "ST13", "ST14", "ST15", "ST16", "ST17", "ST18", "ST19", "ST20", "ST21", "ST22", "ST23"],
+      "13": ["ST24", "ST25", "ST26", "ST27", "ST28", "ST29", "ST30", "ST31", "ST32", "ST33", "ST34"],
+      "14": ["ST35", "ST36", "ST37", "ST38", "ST39", "ST40", "ST41", "ST42", "ST43", "ST44", "ST45"],
+      "15": ["SP1", "SP2", "SP3", "SP4", "SP5", "SP6", "SP7", "SP8", "SP9", "SP10", "SP11"],
+      "16": ["SP12", "SP13", "SP14", "SP15", "SP16", "SP17", "SP18", "SP19", "SP20", "SP21", "HT1"],
+      "17": ["HT2", "HT3", "HT4", "HT5", "HT6", "HT7", "HT8", "HT9", "SI1"],
+      "18": ["SI2", "SI3", "SI4", "SI5", "SI6", "SI7", "SI8", "SI9", "SI10", "SI11", "SI12", "SI13"],
+      "19": ["SI14", "SI15", "SI16", "SI17", "SI18", "SI19", "BL1", "BL2", "BL3", "BL4"],
+      "20": ["BL5", "BL6", "BL7", "BL8", "BL9", "BL10", "BL11", "BL12", "BL13", "BL14", "BL15", "BL16"],
+      "21": ["BL17", "BL18", "BL19", "BL20", "BL21", "BL22", "BL23", "BL24", "BL25", "BL26", "BL27", "BL28", "BL29"],
+      "22": ["BL30", "BL31", "BL32", "BL33", "BL34", "BL35", "BL36", "BL37", "BL38", "BL39", "BL40"],
+      "23": ["BL41", "BL42", "BL43", "BL44", "BL45", "BL46", "BL47", "BL48", "BL49", "BL50", "BL51"],
+      "24": ["BL52", "BL53", "BL54", "BL55", "BL56", "BL57", "BL58", "BL59", "BL60", "BL61", "BL62", "BL63"],
+      "25": ["BL64", "BL65", "BL66", "BL67", "KI1", "KI2", "KI3", "KI4", "KI5", "KI6", "KI7", "KI8"],
+      "26": ["KI9", "KI10", "KI11", "KI12", "KI13", "KI14", "KI15", "KI16", "KI17", "KI18", "KI19", "KI20", "KI21"],
+      "27": ["KI22", "KI23", "KI24", "KI25", "KI26", "KI27", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6"],
+      "28": ["PC7", "PC8", "PC9", "TE1", "TE2", "TE3", "TE4", "TE5", "TE6", "TE7"],
+      "29": ["TE8", "TE9", "TE10", "TE11", "TE12", "TE13", "TE14", "TE15", "TE16", "TE17", "TE18", "TE19"],
+      "30": ["TE20", "TE21", "TE22", "TE23", "GB1", "GB2", "GB3", "GB4", "GB5", "GB6", "GB7", "GB8"],
+      "31": ["GB9", "GB10", "GB11", "GB12", "GB13", "GB14", "GB15", "GB16", "GB17", "GB18", "GB19"],
+      "32": ["GB20", "GB21", "GB22", "GB23", "GB24", "GB25", "GB26", "GB27", "GB28", "GB29", "GB30"],
+      "33": ["GB31", "GB32", "GB33", "GB34", "GB35", "GB36", "GB37", "GB38", "GB39", "GB40", "GB41", "GB42", "GB43"],
+      "34": ["GB44", "LR1", "LR2", "LR3", "LR4", "LR5", "LR6", "LR7", "LR8", "LR9", "LR10"],
+      "35": ["LR11", "LR12", "LR13", "LR14", "GV1", "GV2", "GV3", "GV4", "GV5", "GV6", "GV7"],
+      "36": ["GV8", "GV9", "GV10", "GV11", "GV12", "GV13", "GV14", "GV15", "GV16", "GV17", "GV18"],
+      "37": ["GV19", "GV20", "GV21", "GV22", "GV23", "GV24", "GV24+", "GV25", "GV26", "GV27", "GV28", "CV1"],
+      "38": ["CV2", "CV3", "CV4", "CV5", "CV6", "CV7", "CV8", "CV9", "CV10", "CV11", "CV12", "CV13", "CV14", "CV15"],
+      "39": ["CV16", "CV17", "CV18", "CV19", "CV20", "CV21", "CV22", "CV23", "CV24"]
+    }
+  },
+  "extra": {
+    "standard": "GB/T 40997—2021",
+    "url": "https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf",
+    "pdfPageOffset": 4,
+    "pages": {
+      "2": ["EX-HN1", "EX-HN2", "EX-HN4", "EX-HN5", "EX-HN6", "EX-HN7", "EX-HN8", "EX-HN14", "EX-HN-Anmian"],
+      "3": ["EX-HN-Qianzheng", "EX-HN-Xinshe", "EX-HN15", "EX-HN-Xueyadian"],
+      "4": ["EX-CA-Tituo", "EX-CA1", "EX-B1", "EX-B2", "EX-B3", "EX-B-Jieji"],
+      "5": ["EX-B4", "EX-B6", "EX-B7", "EX-B8", "EX-UE-Jianqian", "EX-UE1", "EX-UE2"],
+      "6": ["EX-UE3", "EX-UE4", "EX-UE5", "EX-UE6", "EX-UE7", "EX-UE8", "EX-UE9", "EX-UE10", "EX-UE11", "EX-LE1", "EX-LE2", "EX-LE3", "EX-LE4", "EX-LE6", "EX-LE7", "EX-LE8"],
+      "7": ["EX-LE9", "EX-LE10", "EX-LE-Liineiting", "EX-LE11", "EX-LE12"]
+    }
+  }
+}

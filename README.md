@@ -1,53 +1,53 @@
-# 经络图谱
+# 玄经络 XuanJingLuo v2
 
-中文三维经络穴位图谱与针灸示教网站。可旋转和缩放人体，筛选十二经脉与奇经八脉，查询和点选 362 个国标经穴。粘贴中文方案并核对取穴顺序后，可在模型上播放虚拟针动画。方案文本在当前浏览器页面中处理。
+针灸师临床辅助 Web 应用。当前可本地浏览男性、女性和中性 3D 经络图谱，按名称、拼音、编号或别名查找穴位，也可在选中的穴位上模拟进针、手法、留针计时与起针。右上角「方案库」支持导入、复核、保存和按患者体侧播放方案。
 
-## 本地开发
+## 本地运行
 
-使用 Node.js 24 LTS 和 pnpm 11。在浏览器打开终端显示的本地开发地址。
+需要 Node.js 22.12 或更新的受支持版本、npm 10+ 和 Git。
 
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
+```bash
+npm ci
+npm run setup
+npm run dev
 ```
 
-在「针灸演示」中点击「填入演示示例」。确认清单后应依次看到左侧合谷、左侧内关、右侧内关和正中百会。手机端可用双指缩放，也可展开或收起穴位索引。
+打开 Vite 输出的本地地址。`setup` 会获取固定版本的 Acu361 和 HuBMAP 女性体表，并构建 `public/data/` 和 `public/models/`。修改本地穴位数据后可单独运行 `npm run data:build`。
 
-## 代码结构
+## 验证
 
-| 路径 | 职责 |
-| --- | --- |
-| `src/main.ts` | 页面入口、经络和穴位筛选、方案复核、播放控制 |
-| `src/viewer.ts` | Three.js 人体模型、视角、经络走线、穴位拾取和虚拟针 |
-| `src/data.ts` | 国标条目和 3D 坐标关联、编号别名、奇经路径、定位摘要 |
-| `src/plan.ts` | 中文方案识别、侧别处理、待复核项和播放顺序 |
-| `public/assets/` | 随站发布的穴位数据、经络线、人体网格、许可和署名 |
-| `scripts/import-standard.mjs` | 从指定版本的标准 PDF 提取索引和定位参考 |
-| `test/atlas.test.mjs` | 数据完整性、模型表面坐标、经络路径和方案解析测试 |
-
-标准索引以穴位编号关联坐标。原始坐标以毫米为单位，人体自身的左侧为 +X、头顶方向为 +Y、正面为 +Z。左侧、右侧和正中标记分别使用 `L`、`R`、`M`。查看器以米为单位渲染。迎香侧别按人体解剖方位显示，大肠经在鼻旁交叉。
-
-方案识别使用本地字典和规则。侧别缺失、否定、条件句以及识别不到的内容会进入复核流程。用户修改文本或清单后需要再次确认，双侧条目按左、右依次播放。修改解析逻辑时，请覆盖同一穴位多次出现、穴名与括号编号重复、否定和未知穴位等情况。
-
-## 数据维护与署名
-
-- 国标索引依据 GB/T 12346-2021。重新提取索引时，使用下方链接中的 PDF 版本。条目中的 `section` 和 `page` 指向标准原文。改动后运行测试，逐项核对受影响的编号、定位和侧别。 [国标信息](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=397548AE7248D3D87DD15E0AB8107185) · [上海中医药大学 PDF](https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/368ea8b0-187c-48a7-a402-ffdf1e11bb99.pdf)
-- Acu361 提供 361 个经穴的坐标、14 条经脉的走线和配套的 Z-Anatomy 网格。升级时成套更新 `acu361-points.json`、`meridians.json` 和 `body.glb`，并附带署名与 CC BY-SA 4.0 许可。站点另以两侧攒竹的中点为基准标注印堂（GV24+）。 [上游固定版本](https://github.com/Elwyn921/Acu361/tree/f5cd195b03e65f3fb99c383fae91040ee964830c) · [上游完整署名](public/assets/acu361-attributions.md) · [许可全文](public/assets/acu361-license.txt)
-- 冲脉、带脉、阴跷脉、阳跷脉、阴维脉和阳维脉以体表循行示意。当前模型和虚拟针用于教学演示，3D 标注尚未进行独立临床复核。 [奇经八脉](https://www.cqtn.gov.cn/bm/qwsjkw/zwgk_25192/zfxxgkml_bm/jkkp/202402/t20240228_12970105.html) · [八脉交会穴](https://www.sport.gov.cn/qgzx/n5407/c28573064/content.html)
-
-```sh
-node scripts/import-standard.mjs "/path/to/GB-T-12346-2021.pdf"
-pnpm test
+```bash
+npm test
+npx playwright install chromium
+npm run e2e
+npm run build
 ```
 
-## 验证与发布
+女性和中性穴位均为近似位置。女性体表使用 HuBMAP，女性和中性肌肉及骨骼为配准示意。
 
-```sh
-pnpm test
-pnpm build
-pnpm exec vite preview
+Playwright 会在桌面、iPad 和手机视口测试图谱，并在 `test-results/` 保存截图。
+
+- [产品需求](docs/PRD.md)
+- [开发交接](docs/HANDOFF.md)
+- [数据与模型许可](LICENSES.md)
+
+## 治疗记录与离线使用
+
+执行方案并起针后，从进度面板选择「生成治疗记录」。右上角的「治疗记录」支持按患者与日期筛选、导出本地备份和清空数据。
+
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4175
 ```
 
-部署目录是 `dist/`，包含首页、模型和数据，可交给静态站点托管。Git 推送与站点发布各自执行。团队可以在自己的托管环境上传经验证的 `dist/`，默认构建以域名根路径为部署位置。
+在生产预览的页脚打开「安装与离线」，可下载全部 11 个模型文件。生产预览和开发服务器使用不同端口时，各自保有自己的浏览器数据。
 
-发布前，在支持 WebGL 2 的桌面和手机尺寸视口验证旋转缩放、经络叠加、模型点选以及示例方案的完整播放。禁用 WebGL 后，也应能够浏览穴位索引和定位说明。
+```bash
+npm run e2e:pwa
+```
+
+生产验收包含 Chromium 安装条件、模型缓存，以及断网后切换人体和图层。
+
+## 静态部署准备
+
+在香港服务器准备正式 HTTPS 域名后，将 `npm run build` 生成的完整 `dist/` 发布到站点根目录。`index.html`、`sw.js` 和 `manifest.webmanifest` 应可重新验证缓存，带内容哈希的 `assets/` 文件可长缓存。发布后使用正式地址验证模型资源、安装与离线。方案和治疗记录由浏览器按站点地址保存在本地。

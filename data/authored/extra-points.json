@@ -1,0 +1,1788 @@
+[
+  {
+    "id": "EX-HN1",
+    "name": "四神聪",
+    "pinyin": "Sishencong",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "midline",
+    "location": "在头部，百会（GV20）前后左右各旁开1寸，共4穴。后神聪在前后发际正中连线的中点处，前顶（GV21）后0.5寸为前神聪。（组穴：本条位置取前神聪为代表点）",
+    "needling": {
+      "method": "平刺",
+      "note": "向百会方向或沿头皮平刺",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "头痛、眩晕",
+      "失眠、健忘",
+      "癫痫",
+      "中风偏瘫"
+    ],
+    "recipe": {
+      "L": {
+        "GV20_M": 0.3333,
+        "GV21_M": 0.6667
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-HN2",
+    "name": "当阳",
+    "pinyin": "Dangyang",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在头部，瞳孔直上，前发际上1寸。头临泣（GB15）直上0.5寸，横平上星（GV23）。",
+    "needling": {
+      "method": "平刺",
+      "note": "沿头皮向后平刺",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "偏、正头痛",
+      "眩晕",
+      "目赤肿痛",
+      "鼻塞"
+    ],
+    "recipe": {
+      "L": {
+        "GB15_L": 0.5,
+        "GB16_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-HN4",
+    "name": "鱼腰",
+    "pinyin": "Yuyao",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在头部，瞳孔直上，眉毛中。",
+    "needling": {
+      "method": "平刺",
+      "note": "向左右（攒竹或丝竹空方向）平刺",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [
+      "局部皮肤薄，出针按压防出血"
+    ],
+    "indications": [
+      "眉棱骨痛",
+      "眼睑瞤动、眼睑下垂",
+      "目赤肿痛、目翳",
+      "口眼歪斜"
+    ],
+    "recipe": {
+      "L": {
+        "BL2_L": 0.5,
+        "TE23_L": 0.5
+      },
+      "offsetMm": [
+        -1,
+        2,
+        6
+      ]
+    }
+  },
+  {
+    "id": "EX-HN5",
+    "name": "太阳",
+    "pinyin": "Taiyang",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在头部，眉梢与目外眦之间，向后约一横指（中指）的凹陷中。即丝竹空（TE23）与瞳子髎（GB1）连线中点向外约一横指处。",
+    "needling": {
+      "method": "直刺",
+      "note": "直刺或斜刺；亦可点刺出血",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [
+      "深部有颞浅动静脉分支，出针按压防血肿"
+    ],
+    "indications": [
+      "头痛、偏头痛",
+      "目赤肿痛、目疾",
+      "面瘫、面痛",
+      "眩晕"
+    ],
+    "recipe": {
+      "L": {
+        "TE23_L": 0.5,
+        "GB1_L": 0.5
+      },
+      "offsetMm": [
+        8,
+        0,
+        -20
+      ]
+    }
+  },
+  {
+    "id": "EX-HN6",
+    "name": "耳尖",
+    "pinyin": "Erjian",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在耳区，在外耳轮的最高点。耳郭向前对折时，在耳郭上部尖端处。",
+    "needling": {
+      "method": "点刺出血",
+      "note": "三棱针点刺出血数滴；或直刺",
+      "depthCun": [
+        0.1,
+        0.2
+      ]
+    },
+    "cautions": [
+      "严格消毒，避免耳软骨感染"
+    ],
+    "indications": [
+      "目赤肿痛、麦粒肿",
+      "发热、咽喉肿痛",
+      "偏正头痛",
+      "高血压"
+    ],
+    "recipe": {
+      "L": {
+        "TE20_L": 1
+      },
+      "offsetMm": [
+        12,
+        -5,
+        -3
+      ]
+    }
+  },
+  {
+    "id": "EX-HN7",
+    "name": "球后",
+    "pinyin": "Qiuhou",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在面部，眼球与眶下缘之间，眶下缘外1/4与内3/4交界处。承泣（ST1）外上方。",
+    "needling": {
+      "method": "直刺",
+      "note": "轻推眼球向上，沿眶下缘缓慢直刺，不提插捻转",
+      "depthCun": [
+        0.5,
+        1.5
+      ]
+    },
+    "cautions": [
+      "眶内血管丰富，禁止提插捻转，出针后按压1～2分钟防眶内出血",
+      "不宜灸"
+    ],
+    "indications": [
+      "目疾（视神经炎、视神经萎缩、青光眼等）",
+      "近视",
+      "内斜视",
+      "目赤肿痛"
+    ],
+    "recipe": {
+      "L": {
+        "ST1_L": 0.5,
+        "GB1_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        -7,
+        3
+      ]
+    }
+  },
+  {
+    "id": "EX-HN8",
+    "name": "上迎香",
+    "pinyin": "Shangyingxiang",
+    "aliases": [
+      "鼻通"
+    ],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在面部，鼻翼软骨与鼻甲的交界处，近鼻翼沟上端处。",
+    "needling": {
+      "method": "斜刺",
+      "note": "向内上方斜刺",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "鼻塞、鼻渊",
+      "鼻部疮疖",
+      "迎风流泪",
+      "头痛"
+    ],
+    "recipe": {
+      "L": {
+        "LI19_L": 1
+      },
+      "offsetMm": [
+        -1.7,
+        19.9,
+        -1.1
+      ]
+    }
+  },
+  {
+    "id": "EX-HN14",
+    "name": "翳明",
+    "pinyin": "Yiming",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在项部，翳风（TE17）后1寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "目疾（近视、远视、雀目、早期白内障）",
+      "耳鸣",
+      "失眠",
+      "头痛、眩晕"
+    ],
+    "recipe": {
+      "L": {
+        "TE17_L": 0.8,
+        "GB20_L": 0.2
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-HN-Anmian",
+    "name": "安眠",
+    "pinyin": "Anmian",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在项部，当翳风（TE17）和风池（GB20）连线的中点。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.8,
+        1.2
+      ]
+    },
+    "cautions": [
+      "深部近椎动脉，勿向内上深刺"
+    ],
+    "indications": [
+      "失眠",
+      "眩晕、头痛",
+      "心悸",
+      "癫狂"
+    ],
+    "recipe": {
+      "L": {
+        "TE17_L": 0.5,
+        "GB20_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-HN-Qianzheng",
+    "name": "牵正",
+    "pinyin": "Qianzheng",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在面颊部，耳垂前方0.5～1寸，与耳垂中点相平处。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "斜刺",
+      "note": "向前斜刺",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "口眼歪斜（面瘫）",
+      "口疮、口臭",
+      "下牙痛",
+      "腮腺炎"
+    ],
+    "recipe": {
+      "L": {
+        "SI19_L": 1
+      },
+      "offsetMm": [
+        -3,
+        -17,
+        5
+      ]
+    }
+  },
+  {
+    "id": "EX-HN-Xinshe",
+    "name": "新设",
+    "pinyin": "Xinshe",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在项部，当第4颈椎横突端，斜方肌外缘。正坐或俯伏，于风池（GB20）直下，后发际下1.5寸，斜方肌外缘取穴。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "项强、落枕",
+      "颈椎病",
+      "后头痛",
+      "咽喉肿痛"
+    ],
+    "recipe": {
+      "L": {
+        "GB20_L": 1
+      },
+      "offsetMm": [
+        4,
+        -78,
+        8
+      ]
+    }
+  },
+  {
+    "id": "EX-HN15",
+    "name": "颈百劳",
+    "pinyin": "Jingbailao",
+    "aliases": [
+      "百劳"
+    ],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在项部，第7颈椎棘突直上2寸，后正中线旁开1寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "颈项强痛",
+      "咳嗽、气喘",
+      "骨蒸潮热、盗汗",
+      "瘰疬"
+    ],
+    "recipe": {
+      "L": {
+        "GV14_M": 0.3333,
+        "landmark:posterior_hairline_mid": 0.6667
+      },
+      "offsetMm": [
+        20,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-HN-Xueyadian",
+    "name": "血压点",
+    "pinyin": "Xueyadian",
+    "aliases": [],
+    "region": "头颈部",
+    "sideType": "bilateral",
+    "location": "在项部，第6、7颈椎棘突间旁开2寸。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "高血压",
+      "低血压",
+      "头晕"
+    ],
+    "recipe": {
+      "L": {
+        "GV14_M": 1
+      },
+      "offsetMm": [
+        40,
+        22,
+        8
+      ]
+    }
+  },
+  {
+    "id": "EX-CA-Tituo",
+    "name": "提托",
+    "pinyin": "Tituo",
+    "aliases": [],
+    "region": "胸腹部",
+    "sideType": "bilateral",
+    "location": "在下腹部，脐中下3寸，前正中线旁开4寸。仰卧，在关元（CV4）旁开4寸处取穴。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.8,
+        1.2
+      ]
+    },
+    "cautions": [
+      "孕妇慎用",
+      "针前排空膀胱"
+    ],
+    "indications": [
+      "子宫脱垂",
+      "痛经",
+      "下腹痛",
+      "疝气"
+    ],
+    "recipe": {
+      "L": {
+        "SP13_L": 0.5,
+        "SP14_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        -9,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-CA1",
+    "name": "子宫",
+    "pinyin": "Zigong",
+    "aliases": [],
+    "region": "胸腹部",
+    "sideType": "bilateral",
+    "location": "在下腹部，脐中下4寸，前正中线旁开3寸。足阳明胃经线与足太阴脾经线中间，横平中极（CV3）。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.8,
+        1.2
+      ]
+    },
+    "cautions": [
+      "孕妇禁针",
+      "针前排空膀胱"
+    ],
+    "indications": [
+      "阴挺（子宫脱垂）",
+      "月经不调、痛经",
+      "崩漏",
+      "不孕"
+    ],
+    "recipe": {
+      "L": {
+        "ST29_L": 0.5,
+        "SP13_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        7,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-CA-Sanjiaojiu",
+    "name": "三角灸",
+    "pinyin": "Sanjiaojiu",
+    "aliases": [
+      "脐旁"
+    ],
+    "region": "胸腹部",
+    "sideType": "bilateral",
+    "location": "在下腹部，以患者两口角间长度为边长作等边三角形，顶角置于脐中，底边呈水平，两底角处是穴。（非GB/T 40997-2021收录，教材常用灸穴）",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用艾灸，灸5～7壮",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "以灸为主，一般不针"
+    ],
+    "indications": [
+      "疝气",
+      "绕脐腹痛",
+      "不孕"
+    ],
+    "recipe": {
+      "L": {
+        "CV8_M": 1
+      },
+      "offsetMm": [
+        34.7,
+        -60.1,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B1",
+    "name": "定喘",
+    "pinyin": "Dingchuan",
+    "aliases": [
+      "治喘"
+    ],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在脊柱区，横平第7颈椎棘突下，后正中线旁开0.5寸。即大椎（GV14）旁开0.5寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "直刺或偏向内侧斜刺",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [
+      "不宜向外深刺，防伤胸膜"
+    ],
+    "indications": [
+      "哮喘、咳嗽",
+      "落枕、肩背痛",
+      "上肢疼痛不举",
+      "荨麻疹"
+    ],
+    "recipe": {
+      "L": {
+        "GV14_M": 1
+      },
+      "offsetMm": [
+        11,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B2",
+    "name": "夹脊",
+    "pinyin": "Jiaji",
+    "aliases": [
+      "华佗夹脊"
+    ],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在脊柱区，第1胸椎至第5腰椎棘突下两侧，后正中线旁开0.5寸，一侧17穴。（组穴：本条位置以第7胸椎棘突下水平为代表点）",
+    "needling": {
+      "method": "直刺",
+      "note": "直刺或向脊柱方向斜刺；亦可梅花针叩刺",
+      "depthCun": [
+        0.3,
+        1.0
+      ]
+    },
+    "cautions": [
+      "胸段不宜深刺、外斜刺，防气胸"
+    ],
+    "indications": [
+      "上胸部穴：心肺及上肢疾病",
+      "下胸部穴：胃肠疾病",
+      "腰部穴：腰腹及下肢疾病",
+      "脊柱及其两侧疼痛"
+    ],
+    "recipe": {
+      "L": {
+        "GV9_M": 1
+      },
+      "offsetMm": [
+        11,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B3",
+    "name": "胃脘下俞",
+    "pinyin": "Weiwanxiashu",
+    "aliases": [
+      "胰俞"
+    ],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在脊柱区，横平第8胸椎棘突下，后正中线旁开1.5寸。在膈俞（BL17）与肝俞（BL18）中间。",
+    "needling": {
+      "method": "斜刺",
+      "note": "向内斜刺",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [
+      "不宜直刺深刺，防伤肺脏"
+    ],
+    "indications": [
+      "消渴（糖尿病）",
+      "胃痛、腹痛",
+      "胸胁痛",
+      "咽干"
+    ],
+    "recipe": {
+      "L": {
+        "BL17_L": 0.5,
+        "BL18_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B-Jieji",
+    "name": "接脊",
+    "pinyin": "Jieji",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "midline",
+    "location": "在背部，第12胸椎棘突下凹陷中。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "斜刺",
+      "note": "向上斜刺",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [
+      "不宜深刺，防伤脊髓"
+    ],
+    "indications": [
+      "泄泻、痢疾",
+      "小儿脱肛",
+      "腰背痛",
+      "癫痫"
+    ],
+    "recipe": {
+      "L": {
+        "GV5_M": 0.5,
+        "GV6_M": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B4",
+    "name": "痞根",
+    "pinyin": "Pigen",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在腰区，横平第1腰椎棘突下，后正中线旁开3.5寸。即肓门（BL51）外0.5寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [
+      "不宜深刺，防伤肾脏"
+    ],
+    "indications": [
+      "痞块、癥瘕",
+      "胃痛、腹胀",
+      "腰痛",
+      "疝痛"
+    ],
+    "recipe": {
+      "L": {
+        "BL51_L": 1
+      },
+      "offsetMm": [
+        11,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B5",
+    "name": "下极俞",
+    "pinyin": "Xiajishu",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "midline",
+    "location": "在腰区，第3腰椎棘突下。（WHO 1991 / GB/T 12346-2006 收录；GB/T 40997-2021 已删除）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "腰痛",
+      "腹痛、泄泻",
+      "小便不利、遗尿",
+      "下肢酸痛"
+    ],
+    "recipe": {
+      "L": {
+        "GV3_M": 0.5,
+        "GV4_M": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B6",
+    "name": "腰宜",
+    "pinyin": "Yaoyi",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在腰区，横平第4腰椎棘突下，后正中线旁开3寸。即大肠俞（BL25）外1.5寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "腰部软组织损伤",
+      "腰痛",
+      "脊柱肌痉挛",
+      "崩漏"
+    ],
+    "recipe": {
+      "L": {
+        "BL25_L": 1
+      },
+      "offsetMm": [
+        33,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B7",
+    "name": "腰眼",
+    "pinyin": "Yaoyan",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "bilateral",
+    "location": "在腰区，横平第4腰椎棘突下，后正中线旁开约3.5寸凹陷中。直立时，约横平腰阳关（GV3）两侧呈现的圆形凹陷中。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "腰痛",
+      "月经不调、带下",
+      "尿频",
+      "虚劳"
+    ],
+    "recipe": {
+      "L": {
+        "BL25_L": 1
+      },
+      "offsetMm": [
+        44,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B8",
+    "name": "十七椎",
+    "pinyin": "Shiqizhui",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "midline",
+    "location": "在腰区，第5腰椎棘突下凹陷中。即腰阳关（GV3）下1个棘突下凹陷中。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "痛经、崩漏、月经不调",
+      "腰骶痛",
+      "下肢瘫痪",
+      "遗尿"
+    ],
+    "recipe": {
+      "L": {
+        "BL26_L": 0.5,
+        "BL26_R": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-B9",
+    "name": "腰奇",
+    "pinyin": "Yaoqi",
+    "aliases": [],
+    "region": "背部",
+    "sideType": "midline",
+    "location": "在骶区，尾骨端直上2寸，骶角之间凹陷中。（WHO 1991 / GB/T 12346-2006 收录；GB/T 40997-2021 已删除）",
+    "needling": {
+      "method": "平刺",
+      "note": "向上平刺",
+      "depthCun": [
+        1.0,
+        1.5
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "癫痫",
+      "失眠、头痛",
+      "便秘"
+    ],
+    "recipe": {
+      "L": {
+        "GV2_M": 0.6,
+        "GV1_M": 0.4
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-UE-Jianqian",
+    "name": "肩前",
+    "pinyin": "Jianqian",
+    "aliases": [
+      "肩内陵"
+    ],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在肩部，当腋前皱襞尽端直上1.5寸处。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        1.0,
+        1.5
+      ]
+    },
+    "cautions": [
+      "不可向内深刺，防伤胸腔"
+    ],
+    "indications": [
+      "肩臂痛",
+      "肩关节周围炎",
+      "上肢瘫痪"
+    ],
+    "recipe": {
+      "L": {
+        "landmark:ant_axillary_fold_L": 1
+      },
+      "offsetMm": [
+        -8,
+        32,
+        10
+      ]
+    }
+  },
+  {
+    "id": "EX-UE1",
+    "name": "肘尖",
+    "pinyin": "Zhoujian",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在肘后区，尺骨鹰嘴的尖端。（屈肘取穴）",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用灸法，灸7～15壮",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "以灸为主，骨面上不宜针刺"
+    ],
+    "indications": [
+      "瘰疬",
+      "痈疽、疔疮",
+      "肠痈",
+      "霍乱"
+    ],
+    "recipe": {
+      "L": {
+        "TE10_L": 1
+      },
+      "offsetMm": [
+        -4,
+        -20,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-UE2",
+    "name": "二白",
+    "pinyin": "Erbai",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在前臂前区，腕掌侧远端横纹上4寸，桡侧腕屈肌腱的两侧，一肢2穴。一穴在间使（PC5）后1寸两腱间，另一穴在桡侧腕屈肌腱的桡侧。（本条位置取两腱间一穴为代表点）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [
+      "尺侧穴深部为正中神经，避免强刺激"
+    ],
+    "indications": [
+      "痔疮、脱肛",
+      "前臂痛",
+      "胸胁痛"
+    ],
+    "recipe": {
+      "L": {
+        "PC7_L": 0.6667,
+        "PC3_L": 0.3333
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-UE3",
+    "name": "中泉",
+    "pinyin": "Zhongquan",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在前臂后区，腕背侧远端横纹上，指总伸肌腱桡侧的凹陷中。即阳溪（LI5）与阳池（TE4）连线的中点处。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "胸闷、气喘",
+      "胃脘疼痛、吐血",
+      "腕痛",
+      "掌中热"
+    ],
+    "recipe": {
+      "L": {
+        "LI5_L": 0.5,
+        "TE4_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-UE4",
+    "name": "中魁",
+    "pinyin": "Zhongkui",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手指，中指背面，近侧指间关节的中点处。",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用灸法",
+      "depthCun": [
+        0.2,
+        0.3
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "噎膈、反胃、呕吐",
+      "食欲不振",
+      "鼻出血",
+      "牙痛"
+    ],
+    "recipe": {
+      "L": {
+        "PC9_L": 1
+      },
+      "offsetMm": [
+        -2,
+        45,
+        -55
+      ]
+    }
+  },
+  {
+    "id": "EX-UE5",
+    "name": "大骨空",
+    "pinyin": "Dagukong",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手指，拇指背面，掌指关节的中点处。（GB/T 40997-2021 修订定位；旧标准为指间关节中点）",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用灸法",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "以灸为主"
+    ],
+    "indications": [
+      "目痛、目翳",
+      "吐泻",
+      "衄血"
+    ],
+    "recipe": {
+      "L": {
+        "LU11_L": 0.5,
+        "LU10_L": 0.5
+      },
+      "offsetMm": [
+        8,
+        0,
+        -12
+      ]
+    }
+  },
+  {
+    "id": "EX-UE6",
+    "name": "小骨空",
+    "pinyin": "Xiaogukong",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手指，小指背面，近侧指间关节的中点处。",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用灸法",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "以灸为主"
+    ],
+    "indications": [
+      "目赤肿痛、目翳",
+      "咽喉肿痛",
+      "指关节痛"
+    ],
+    "recipe": {
+      "L": {
+        "SI1_L": 1
+      },
+      "offsetMm": [
+        5,
+        22,
+        -18
+      ]
+    }
+  },
+  {
+    "id": "EX-UE7",
+    "name": "腰痛点",
+    "pinyin": "Yaotongdian",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手背，第2、3掌骨间及第4、5掌骨间，腕背侧远端横纹与掌指关节的中点处，一手2穴。（本条位置取第2、3掌骨间一穴为代表点）",
+    "needling": {
+      "method": "斜刺",
+      "note": "由两侧向掌中斜刺，行针时嘱患者活动腰部",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "急性腰扭伤",
+      "头痛",
+      "小儿急、慢惊风",
+      "手背红肿痛"
+    ],
+    "recipe": {
+      "L": {
+        "PC8_L": 0.5,
+        "TE4_L": 0.5
+      },
+      "offsetMm": [
+        14,
+        0,
+        -12
+      ]
+    }
+  },
+  {
+    "id": "EX-UE8",
+    "name": "外劳宫",
+    "pinyin": "Wailaogong",
+    "aliases": [
+      "落枕"
+    ],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手背，第2、3掌骨间，掌指关节后0.5寸（指寸）凹陷中。与劳宫（PC8）前后相对。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "落枕",
+      "手臂肿痛",
+      "脐风",
+      "消化不良、腹泻"
+    ],
+    "recipe": {
+      "L": {
+        "PC8_L": 1
+      },
+      "offsetMm": [
+        0,
+        0,
+        -32
+      ]
+    }
+  },
+  {
+    "id": "EX-UE9",
+    "name": "八邪",
+    "pinyin": "Baxie",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手背，第1～5指间，指蹼缘后方赤白肉际处，左右共8穴。微握拳，第1～5指间缝纹端凹陷中。其中第4、5指间穴即液门（TE2）。（组穴：本条位置取第2、3指间一穴为代表点）",
+    "needling": {
+      "method": "斜刺",
+      "note": "向掌骨间斜刺；或点刺出血",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "手背肿痛、手指麻木",
+      "烦热",
+      "目痛",
+      "毒蛇咬伤"
+    ],
+    "recipe": {
+      "L": {
+        "LI2_L": 0.75,
+        "TE2_L": 0.25
+      },
+      "offsetMm": [
+        0,
+        0,
+        -8
+      ]
+    }
+  },
+  {
+    "id": "EX-UE10",
+    "name": "四缝",
+    "pinyin": "Sifeng",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手指，第2～5指掌面的近侧指间关节横纹的中央，一手4穴。（组穴：本条位置取中指一穴为代表点）",
+    "needling": {
+      "method": "点刺出血",
+      "note": "点刺出血或挤出少量黄白色透明黏液",
+      "depthCun": [
+        0.1,
+        0.2
+      ]
+    },
+    "cautions": [
+      "严格消毒"
+    ],
+    "indications": [
+      "小儿疳积",
+      "百日咳",
+      "小儿腹泻",
+      "咳嗽气喘"
+    ],
+    "recipe": {
+      "L": {
+        "PC9_L": 1
+      },
+      "offsetMm": [
+        -2,
+        45,
+        -28
+      ]
+    }
+  },
+  {
+    "id": "EX-UE11",
+    "name": "十宣",
+    "pinyin": "Shixuan",
+    "aliases": [],
+    "region": "上肢",
+    "sideType": "bilateral",
+    "location": "在手指，十指尖端，距指甲游离缘0.1寸（指寸），左右共10穴。其中中指尖端穴点即中冲（PC9）。（组穴：本条位置取食指尖一穴为代表点）",
+    "needling": {
+      "method": "点刺出血",
+      "note": "浅刺0.1～0.2寸或点刺出血",
+      "depthCun": [
+        0.1,
+        0.2
+      ]
+    },
+    "cautions": [
+      "刺激较痛，严格消毒"
+    ],
+    "indications": [
+      "昏迷、晕厥、中暑",
+      "癫痫",
+      "高热",
+      "咽喉肿痛",
+      "手指麻木"
+    ],
+    "recipe": {
+      "L": {
+        "LI1_L": 1
+      },
+      "offsetMm": [
+        -6,
+        -5,
+        12
+      ]
+    }
+  },
+  {
+    "id": "EX-LE1",
+    "name": "髋骨",
+    "pinyin": "Kuangu",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在股前区，梁丘（ST34）两旁各1.5寸，一肢2穴。（本条位置取外侧一穴为代表点）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "鹤膝风、膝关节痛",
+      "下肢痿痹",
+      "腿痛"
+    ],
+    "recipe": {
+      "L": {
+        "ST34_L": 1
+      },
+      "offsetMm": [
+        22,
+        0,
+        -20
+      ]
+    }
+  },
+  {
+    "id": "EX-LE2",
+    "name": "鹤顶",
+    "pinyin": "Heding",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在膝前区，髌底中点的上方凹陷中。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "膝痛、鹤膝风",
+      "腿足无力",
+      "下肢瘫痪"
+    ],
+    "recipe": {
+      "L": {
+        "landmark:patella_base_L": 1
+      },
+      "offsetMm": [
+        0,
+        8,
+        -2
+      ]
+    }
+  },
+  {
+    "id": "EX-LE3",
+    "name": "百虫窝",
+    "pinyin": "Baichongwo",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在股前区，髌底内侧端上3寸。屈膝，血海（SP10）上1寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        1.5,
+        2.0
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "皮肤瘙痒、风疹、湿疹",
+      "虫积",
+      "下部生疮"
+    ],
+    "recipe": {
+      "L": {
+        "SP10_L": 0.875,
+        "SP11_L": 0.125
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE4",
+    "name": "内膝眼",
+    "pinyin": "Neixiyan",
+    "aliases": [
+      "膝眼（内）"
+    ],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在膝部，髌韧带内侧凹陷处的中央。与犊鼻（ST35）内外相对。",
+    "needling": {
+      "method": "斜刺",
+      "note": "屈膝，向膝中斜刺，或透刺对侧犊鼻",
+      "depthCun": [
+        0.5,
+        1.0
+      ]
+    },
+    "cautions": [
+      "严格消毒，防关节腔感染"
+    ],
+    "indications": [
+      "膝痛、膝关节炎",
+      "腿痛",
+      "脚气"
+    ],
+    "recipe": {
+      "L": {
+        "landmark:patella_apex_L": 1
+      },
+      "offsetMm": [
+        -32,
+        2,
+        -6
+      ]
+    }
+  },
+  {
+    "id": "EX-LE6",
+    "name": "胆囊",
+    "pinyin": "Dannang",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在小腿外侧，腓骨小头直下2寸。（阳陵泉（GB34）直下约1～2寸压痛最明显处）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        1.0,
+        1.5
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "急、慢性胆囊炎、胆石症",
+      "胆道蛔虫症",
+      "胁痛",
+      "下肢痿痹"
+    ],
+    "recipe": {
+      "L": {
+        "GB34_L": 1
+      },
+      "offsetMm": [
+        0,
+        -28,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE7",
+    "name": "阑尾",
+    "pinyin": "Lanwei",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在小腿外侧，髌韧带外侧凹陷下5寸，胫骨前嵴外一横指（中指）。即上巨虚（ST37）上1寸。",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        1.0,
+        1.5
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "急、慢性阑尾炎",
+      "消化不良",
+      "下肢痿痹"
+    ],
+    "recipe": {
+      "L": {
+        "ST37_L": 0.6667,
+        "ST36_L": 0.3333
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE8",
+    "name": "内踝尖",
+    "pinyin": "Neihuaijian",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在踝区，内踝的最凸起处。",
+    "needling": {
+      "method": "点刺出血",
+      "note": "临床多用灸法或点刺出血",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "骨面上，一般不深刺"
+    ],
+    "indications": [
+      "牙痛",
+      "腓肠肌痉挛",
+      "乳蛾",
+      "小儿不语"
+    ],
+    "recipe": {
+      "L": {
+        "landmark:med_malleolus_L": 1
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE9",
+    "name": "外踝尖",
+    "pinyin": "Waihuaijian",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在踝区，外踝的最凸起处。",
+    "needling": {
+      "method": "点刺出血",
+      "note": "临床多用灸法或点刺出血",
+      "depthCun": [
+        0.0,
+        0.0
+      ]
+    },
+    "cautions": [
+      "骨面上，一般不深刺"
+    ],
+    "indications": [
+      "脚趾拘急",
+      "牙痛",
+      "脚气",
+      "十指拘挛"
+    ],
+    "recipe": {
+      "L": {
+        "landmark:lat_malleolus_L": 1
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE10",
+    "name": "八风",
+    "pinyin": "Bafeng",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在足背，第1～5趾间，趾蹼缘后方赤白肉际处，左右共8穴。其中第1、2，2、3，4、5趾间穴点即行间（LR2）、内庭（ST44）、侠溪（GB43）。（组穴：本条位置取第3、4趾间一穴为代表点）",
+    "needling": {
+      "method": "斜刺",
+      "note": "向上斜刺；或点刺出血",
+      "depthCun": [
+        0.5,
+        0.8
+      ]
+    },
+    "cautions": [],
+    "indications": [
+      "足背肿痛、趾痛",
+      "毒蛇咬伤",
+      "脚气",
+      "头痛、牙痛"
+    ],
+    "recipe": {
+      "L": {
+        "ST44_L": 0.5,
+        "GB43_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "EX-LE-Liineiting",
+    "name": "里内庭",
+    "pinyin": "Lineiting",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在足底，第2、3跖趾关节前方凹陷中。与足背部内庭（ST44）相对处取穴。（GB/T 40997-2021 未设英文代码）",
+    "needling": {
+      "method": "直刺",
+      "note": "",
+      "depthCun": [
+        0.3,
+        0.5
+      ]
+    },
+    "cautions": [
+      "足底针刺较痛"
+    ],
+    "indications": [
+      "小儿惊风",
+      "癫痫",
+      "足趾麻木",
+      "食积胃痛"
+    ],
+    "recipe": {
+      "L": {
+        "ST44_L": 1
+      },
+      "offsetMm": [
+        -3,
+        -24,
+        -8
+      ]
+    }
+  },
+  {
+    "id": "EX-LE11",
+    "name": "独阴",
+    "pinyin": "Duyin",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在足底，第2趾的跖侧远端趾间关节的横纹中点。",
+    "needling": {
+      "method": "直刺",
+      "note": "临床多用灸法",
+      "depthCun": [
+        0.1,
+        0.2
+      ]
+    },
+    "cautions": [
+      "孕妇禁用"
+    ],
+    "indications": [
+      "胞衣不下、月经不调",
+      "疝气",
+      "胸胁痛",
+      "呕吐"
+    ],
+    "recipe": {
+      "L": {
+        "ST45_L": 1
+      },
+      "offsetMm": [
+        -4,
+        -16,
+        -10
+      ]
+    }
+  },
+  {
+    "id": "EX-LE12",
+    "name": "气端",
+    "pinyin": "Qiduan",
+    "aliases": [],
+    "region": "下肢",
+    "sideType": "bilateral",
+    "location": "在足趾，十趾端的中央，距趾甲游离缘0.1寸（指寸），左右共10穴。（组穴：本条位置取拇趾尖一穴为代表点）",
+    "needling": {
+      "method": "直刺",
+      "note": "直刺或点刺出血",
+      "depthCun": [
+        0.1,
+        0.2
+      ]
+    },
+    "cautions": [
+      "严格消毒"
+    ],
+    "indications": [
+      "足趾麻木",
+      "足背红肿疼痛",
+      "中风急救",
+      "脚气"
+    ],
+    "recipe": {
+      "L": {
+        "SP1_L": 0.5,
+        "LR1_L": 0.5
+      },
+      "offsetMm": [
+        0,
+        -4,
+        12
+      ]
+    }
+  }
+]
