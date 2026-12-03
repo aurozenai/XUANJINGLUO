@@ -25,6 +25,28 @@ function mapMesh(mesh: RawMesh, map: Transform, recomputeNormals = false): RawMe
   return { ...mesh, V, N: geometry.getAttribute('normal').array as Float32Array }
 }
 
+function fitShorts(template: RawMesh, surface: ReturnType<typeof createSkin>, transform: Transform, maxClearanceMm = Infinity) {
+  const minClearanceMm = 3
+  return mapMesh(template, (position) => {
+    const mapped = transform(position)
+    const nearest = surface.closest(mapped).point.toArray()
+    const normal = surface.normalAt(mapped)
+    const clearance = normal.reduce((sum, direction, axis) => sum + (mapped[axis] - nearest[axis]) * direction, 0)
+    if (clearance >= minClearanceMm && clearance <= maxClearanceMm) return mapped
+    const distance = Math.max(minClearanceMm, Math.min(clearance, maxClearanceMm))
+    return nearest.map((coordinate, axis) => coordinate + distance * normal[axis]) as Position
+  }, true)
+}
+
+function maleShortsFit([x, y, z]: Position): Position {
+  // The original shorts assumed the front of the skin would be clipped.
+  const front = Math.max(0, Math.min(1, (z + 75) / 65))
+  const center = front * Math.exp(-((x / 33) ** 2))
+  const drop = 36 * center * Math.exp(-(((y - 769) / 52) ** 2))
+  const clearance = 101 * center * Math.exp(-(((y - 781) / 55) ** 2))
+  return [x, y - drop, z + clearance]
+}
+
 function trimNeutralSkin(mesh: RawMesh): RawMesh {
   const covered = new Uint8Array(mesh.V.length / 3)
   for (let i = 0; i < covered.length; i++) {
@@ -102,7 +124,8 @@ export function buildBodyVariants({ raw, garment, temporary, points, meridians, 
   const femaleMap = fitLandmarks(anchors, 0.015)
   const neutralMap: Transform = ([x, y, z]) => [x * 0.96, y * 0.975, z * 0.97]
   const neutralSkin = mapMesh(trimNeutralSkin(maleSkin), neutralMap, true)
-  const neutralGarment = mapMesh(readGlb(garment)[0], neutralMap, true)
+  const garmentTemplate = readGlb(garment)[0]
+  const neutralGarment = mapMesh(garmentTemplate, neutralMap, true)
   const neutralSurface = createSkin(mergeSurface(neutralSkin, neutralGarment))
 
   function copyright(source: string) {
@@ -170,6 +193,10 @@ export function buildBodyVariants({ raw, garment, temporary, points, meridians, 
     console.log(`${model}: ${Object.keys(coordinates).length} 穴，${Object.keys(paths).length} 经络，最大采样步长 ${maxStep.toFixed(2)} mm`)
   }
   emit('female-skin', [femaleSkin], femaleCopyright)
+  emit('male-boxer-shorts', [fitShorts(garmentTemplate, createSkin(maleSkin), maleShortsFit)],
+    `${copyright(garment)} Fitted to the complete Acu361 skin for XuanJingLuo.`)
+  emit('female-boxer-shorts', [fitShorts(garmentTemplate, femaleSurface, femaleMap, 8)],
+    `${copyright(garment)} Fitted to the HuBMAP female skin for XuanJingLuo. ${femaleCopyright}`)
   emit('neutral-skin', [neutralSkin], `${copyright(join(raw, 'body/skin.glb'))} Resized and trimmed for XuanJingLuo.`)
   emit('neutral-garment', [neutralGarment], `${copyright(garment)} Resized for XuanJingLuo.`)
   for (const model of ['female', 'neutral'] satisfies AlternateBody[]) {

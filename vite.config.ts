@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
-import { modelCacheName, offlineModelAssets } from './src/features/atlas/model-assets'
+import { modelCacheCapacity, modelCacheName } from './src/features/atlas/model-assets'
 
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
@@ -31,7 +31,7 @@ export default defineConfig({
         runtimeCaching: [{
           urlPattern: ({ sameOrigin, url }) => sameOrigin && url.pathname.endsWith('.glb'),
           handler: 'StaleWhileRevalidate',
-          options: { cacheName: modelCacheName, expiration: { maxEntries: offlineModelAssets.length } },
+          options: { cacheName: modelCacheName, expiration: { maxEntries: modelCacheCapacity } },
         }],
       },
     }),

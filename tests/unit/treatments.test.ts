@@ -58,7 +58,7 @@ describe('治疗记录', () => {
     const saved = await saveTreatment(run.id, fields, epoch)
     expect(saved.retentionMs).toBe(10_000)
     const backup = await exportLocalBackup({ dark: false, sideRule: defaultSideRule })
-    expect(backup).toMatchObject({ schemaVersion: 1, plans: [run.plan], runs: [run], treatments: [saved] })
+    expect(backup).toMatchObject({ schemaVersion: 1, plans: [{ ...run.plan, schemaVersion: 2 }], runs: [run], treatments: [saved] })
     expect(backup.withdrawals).toHaveLength(2)
     await clearLocalData()
     expect(await dataGeneration()).toBe(epoch + 1)

@@ -1,89 +1,37 @@
-import { useMemo, useState } from 'react'
-import { useLiveQuery } from 'dexie-react-hooks'
+import { useState } from 'react'
 import { FileText, Plus } from 'lucide-react'
 import { AppDialog } from '@/components/ui/app-dialog'
 import { Button } from '@/components/ui/button'
 import { useSettings } from '../atlas/settings'
 import { dataGeneration } from '../records/records-storage'
-import { NeedleFields, fromNeedleFields, toNeedleFields } from './needle-fields'
 import { PlanEditor } from './plan-editor'
-import { canSaveDraft, draftFromPlan, examplePlans, importPlanJson, parsePlanText, planText, validEntry } from './plan-data'
+import { canSaveDraft, draftFromPlan, importPlanJson, parsePlanText, planText } from './plan-data'
 import type { Plan, PlanCatalog, PlanDraft } from './plan-data'
-import type { RunSetup } from './plan-run'
 import { downloadLocalFile, localId, planDb } from './plan-storage'
-import { patientLabels, periodAt, periodLabels, resolvePlan } from './side-rule'
-import type { PatientSex, Period, SideRule } from './side-rule'
 import { SideRuleSettings } from './side-rule-settings'
 
-type Mode = 'library' | 'import' | 'review' | 'rules' | 'prepare'
+export type PlanLibraryEntry = 'library' | 'import'
 
-function PrepareRun({ plan, catalog, rule, onStart }: {
-  plan: Plan; catalog: PlanCatalog; rule: SideRule; onStart: (setup: RunSetup) => void
-}) {
-  const [sex, setSex] = useState<PatientSex | ''>('')
-  const [period, setPeriod] = useState(() => periodAt(new Date(), rule.cutoff))
-  const [fields, setFields] = useState(toNeedleFields)
-  const [error, setError] = useState('')
-  const { needle, retentionMs, validDuration } = fromNeedleFields(fields)
-  const needsNeedle = plan.entries.some((entry) => !entry.needle)
-  const valid = plan.entries.length > 0 && plan.entries.every((entry) => validEntry(entry, catalog))
-  const steps = sex && valid && resolvePlan(plan, catalog, rule, sex, period)
-  return <form className="prepare-plan" onSubmit={(event) => {
-    event.preventDefault()
-    if (!valid) return
-    if (!sex || (needsNeedle && !needle) || !validDuration || (fields.depth && !needle)) {
-      setError('请选择患者性别，并填入有效的模拟针具参数。')
-      return
-    }
-    onStart({ sex, period, needle, retentionMs })
-  }}>
-    <h3>{plan.name}</h3>
-    {!valid && <p className="plan-error" role="alert">方案中有当前穴位库无法使用的条目。请先编辑方案。</p>}
-    <div className="plan-fields">
-      <label>患者性别<select value={sex} onChange={(e) => setSex(e.target.value as PatientSex | '')}>
-        <option value="">请选择</option>
-        {Object.entries(patientLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-      </select></label>
-      <label>执行时段<select value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
-        {Object.entries(periodLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-      </select></label>
-    </div>
-    {steps && <p className="plan-note">按当前侧别规则展开为 {steps.length} 步。</p>}
-    <fieldset>
-      <legend>本次默认模拟参数</legend>
-      <NeedleFields value={fields} onChange={setFields} />
-    </fieldset>
-    {error && <p className="plan-error" role="alert">{error}</p>}
-    <Button type="submit" className="plan-primary" disabled={!valid}>进入执行</Button>
-  </form>
-}
+type Mode = PlanLibraryEntry | 'review' | 'rules'
 
-export function PlanLibrary({ catalog, generation, onClose, onRun }: {
+export function PlanLibrary({ catalog, generation, initialMode, results, onClose }: {
   catalog: PlanCatalog
   generation: number
+  initialMode: PlanLibraryEntry
+  results: { plans: Plan[]; error: string } | undefined
   onClose: () => void
-  onRun: (plan: Plan, setup: RunSetup, rule: SideRule) => void
 }) {
   const rule = useSettings((state) => state.sideRule)
   const setRule = useSettings((state) => state.setSideRule)
-  const [mode, setMode] = useState<Mode>('library')
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [format, setFormat] = useState<'text' | 'json'>('text')
   const [source, setSource] = useState('')
   const [drafts, setDrafts] = useState<PlanDraft[]>([])
   const [editing, setEditing] = useState<Plan>()
-  const [preparing, setPreparing] = useState<Plan>()
   const [deleting, setDeleting] = useState<string>()
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const examples = useMemo(() => parsePlanText(examplePlans, catalog), [catalog])
-  const results = useLiveQuery(async () => {
-    try {
-      return { plans: await planDb.plans.orderBy('updatedAt').reverse().toArray(), error: '' }
-    } catch {
-      return { plans: [], error: '本地方案库无法打开。请检查浏览器的站点存储权限。' }
-    }
-  }, [])
   const plans = results?.plans ?? []
   const valid = drafts.length > 0 && drafts.every((draft) => canSaveDraft(draft, catalog))
 
@@ -133,7 +81,7 @@ export function PlanLibrary({ catalog, generation, onClose, onRun }: {
     void perform(async () => {
       const now = Date.now()
       const records = drafts.map((draft): Plan => ({
-        id: editing?.id ?? localId(), schemaVersion: 1, name: draft.name.trim(),
+        id: editing?.id ?? localId(), schemaVersion: 2, name: draft.name.trim(),
         tags: [...new Set(draft.tags.map((tag) => tag.trim()).filter(Boolean))],
         entries: draft.rows.flatMap(({ entry }) => entry ? [entry] : []),
         sourceText: draft.sourceText, createdAt: editing?.createdAt ?? now, updatedAt: now,
@@ -155,7 +103,7 @@ export function PlanLibrary({ catalog, generation, onClose, onRun }: {
     downloadLocalFile(selected.length === 1 ? selected[0].name : '玄经络方案', content, type)
   }
 
-  return <AppDialog title={{ library: '方案库', import: '导入方案', review: '编辑与复核', prepare: '准备执行', rules: '单侧规则设置' }[mode]}
+  return <AppDialog title={{ library: '方案库', import: '导入方案', review: '编辑与复核', rules: '单侧规则设置' }[mode]}
     icon={<FileText size={19} aria-hidden="true" />} closeLabel="关闭方案库" onClose={onClose}
     actions={mode !== 'library' && <Button onClick={() => show('library')}>返回方案库</Button>}>
     {message && <p className="plan-feedback" role="status">{message}</p>}
@@ -176,7 +124,6 @@ export function PlanLibrary({ catalog, generation, onClose, onRun }: {
             <h4>{plan.name}</h4>
             <p className="plan-note">{plan.entries.length} 项{plan.tags.length > 0 && ` · ${plan.tags.join('、')}`}</p>
             <div className="plan-row-actions">
-              <Button className="plan-primary" onClick={() => { setPreparing(plan); show('prepare') }}>准备执行</Button>
               <Button disabled={busy} onClick={() => review([draftFromPlan(plan, catalog)], plan)}>编辑</Button>
               <Button disabled={busy} onClick={() => void perform(() => {
                 const time = Date.now()
@@ -192,11 +139,6 @@ export function PlanLibrary({ catalog, generation, onClose, onRun }: {
             </div>}
           </article>)}
         </div>
-      </section>
-      <section className="plan-library-section" aria-label="内置示例">
-        <div className="plan-section-heading"><h3>内置示例</h3><Button onClick={() => review(examples)}>载入全部示例</Button></div>
-        <div className="plan-row-actions">{examples.map((draft) =>
-          <Button key={draft.name} onClick={() => review([draft])}>{draft.name}</Button>)}</div>
       </section>
     </>}
     {mode === 'import' && <div className="plan-import">
@@ -226,10 +168,6 @@ export function PlanLibrary({ catalog, generation, onClose, onRun }: {
     </>}
     {mode === 'rules' && <SideRuleSettings rule={rule} catalog={catalog} onSave={(next) => {
       setRule(next); show('library'); setMessage('已保存单侧规则。')
-    }} />}
-    {mode === 'prepare' && preparing && <PrepareRun plan={preparing} catalog={catalog} rule={rule} onStart={(setup) => {
-      try { onRun(preparing, setup, rule); onClose() }
-      catch (problem) { setError((problem as Error).message) }
     }} />}
   </AppDialog>
 }

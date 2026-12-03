@@ -1,6 +1,8 @@
 import type { PlanRun } from '../plans/plan-run'
+import { millimeterPlan } from '../plans/plan-data'
 import { planDb } from '../plans/plan-storage'
 import type { SideRule } from '../plans/side-rule'
+import type { NeedleDefaults } from '../simulation/simulation'
 import { buildTreatment } from './treatment-data'
 import type { NeedleWithdrawal, TreatmentFields } from './treatment-data'
 
@@ -36,12 +38,15 @@ export function saveTreatment(runId: string, fields: TreatmentFields, generation
   })
 }
 
-export function exportLocalBackup(settings: { dark: boolean; sideRule: SideRule }) {
+export function exportLocalBackup(settings: { dark: boolean; sideRule: SideRule; needleDefaults?: NeedleDefaults; showClothing?: boolean }) {
   return planDb.transaction('r', [planDb.plans, planDb.runs, planDb.withdrawals, planDb.treatments], async () => {
     const [plans, runs, withdrawals, treatments] = await Promise.all([
       planDb.plans.toArray(), planDb.runs.toArray(), planDb.withdrawals.toArray(), planDb.treatments.toArray(),
     ])
-    return { format: 'xuanjingluo-local-backup', schemaVersion: 1, exportedAt: Date.now(), plans, runs, withdrawals, treatments, settings }
+    return {
+      format: 'xuanjingluo-local-backup', schemaVersion: 1, exportedAt: Date.now(),
+      plans: plans.map(millimeterPlan), runs, withdrawals, treatments, settings,
+    }
   })
 }
 

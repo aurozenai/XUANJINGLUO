@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest'
 import type { Atlas, BodyLayout } from '../../src/features/atlas/data'
 import { needleDirection } from '../../src/features/simulation/needle-scene'
 import {
-  formatCountdown, initialSimulation, insertionMs, isValidNeedleSpec, manipulationMs, needleFrame,
+  defaultNeedle, formatCountdown, initialSimulation, insertionMs, isValidNeedleSpec, manipulationMs, needleFrame,
   parseMinutes, pointWarnings, remainingSeconds, simulationReducer, withdrawalMs,
 } from '../../src/features/simulation/simulation'
 import type { NeedleSpec, NeedleTarget, SimulationAction } from '../../src/features/simulation/simulation'
 
 const atlas = JSON.parse(readFileSync('public/data/atlas.v1.json', 'utf8')) as Atlas
 const target: NeedleTarget = { body: 'male', pointId: 'LI4', name: '合谷', side: 'L', origin: [100, 200, 40], normal: [0, 0, 1] }
-const spec: NeedleSpec = { diameterMm: 0.25, lengthMm: 25, method: 'straight', angle: 90, azimuth: 0, depthCun: 0.5 }
+const spec: NeedleSpec = { diameterMm: 0.25, lengthMm: 25, method: 'straight', angle: 90, azimuth: 0, depthMm: 12.5 }
 const placement: Extract<SimulationAction, { type: 'place' }> = {
   type: 'place', id: 'left', input: { ...target, ...spec }, time: 10_000, durationMs: 30_000,
 }
@@ -39,11 +39,15 @@ describe('模拟针刺参数和皮面法线', () => {
 
   it('区分针长约束和待复核参考风险', () => {
     const zhongfu = atlas.points.find(({ id }) => id === 'LU1')!
-    expect(pointWarnings(zhongfu, 0.8)).toContain('危险提示 · 胸膜与肺')
-    expect(pointWarnings(zhongfu, 1)).toContain('模拟深度超过待复核参考上限（0.8 寸）。')
-    expect(pointWarnings(atlas.points.find(({ id }) => id === 'CV8')!, 0.5)).toContain('资料标记为不针刺。')
-    expect(isValidNeedleSpec({ ...spec, depthCun: 1.1 })).toBe(false)
-    expect(isValidNeedleSpec({ ...spec, depthCun: NaN })).toBe(false)
+    expect(pointWarnings(zhongfu)).toContain('危险提示 · 胸膜与肺')
+    expect(pointWarnings(zhongfu).join(' ')).not.toContain('寸')
+    expect(pointWarnings(atlas.points.find(({ id }) => id === 'CV8')!)).toContain('资料标记为不针刺。')
+    expect(defaultNeedle).toMatchObject({ diameterMm: 0.30, lengthMm: 40, depthMm: 15 })
+    expect(isValidNeedleSpec({ ...spec, depthMm: 25.1 })).toBe(false)
+    expect(isValidNeedleSpec({ ...spec, depthMm: 25 })).toBe(true)
+    expect(isValidNeedleSpec({ ...spec, depthMm: 0 })).toBe(false)
+    expect(isValidNeedleSpec({ ...spec, depthMm: NaN })).toBe(false)
+    expect(isValidNeedleSpec({ ...spec, depthMm: '12.5' })).toBe(false)
     expect(isValidNeedleSpec(spec)).toBe(true)
   })
 })
@@ -74,6 +78,14 @@ describe('模拟会话和留针计时', () => {
     expect(parseMinutes('')).toBeNull()
     expect(parseMinutes('-1')).toBeNaN()
     expect(formatCountdown(3661)).toBe('1:01:01')
+  })
+
+  it.each([90, 45, 15])('与皮面夹角 %i 度时，进深沿针轴保持 15 mm', (angle) => {
+    const needle = { ...placed.needles[0], ...defaultNeedle, angle }
+    const tip = needleDirection(needle.normal, needle.angle, needle.azimuth)
+      .multiplyScalar(needleFrame(needle, needle.placedAt + insertionMs).tipMm)
+    expect(tip.length()).toBeCloseTo(15)
+    expect(tip.z).toBeCloseTo(-15 * Math.sin(angle * Math.PI / 180))
   })
 
   it('进针、四种手法和起针连续更新，对减少动画偏好显示终态', () => {

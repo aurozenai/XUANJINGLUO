@@ -366,7 +366,7 @@ try {
   rmSync(variantDirectory, { recursive: true, force: true })
 }
 for (const layer of ['skin', 'muscle', 'bone']) compressModel(layer, join(raw, 'body', `${layer}.glb`))
-compressModel('garment', garment)
+for (const retired of ['garment.glb', 'female-garment.glb']) rmSync(join(models, retired), { force: true })
 
 const atlas: Atlas = {
   schemaVersion: 1, units: 'mm', acu361Version: upstream.version,

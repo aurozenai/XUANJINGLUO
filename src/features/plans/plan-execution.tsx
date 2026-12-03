@@ -9,7 +9,7 @@ import type { NeedleSpec, NeedleTarget } from '../simulation/simulation'
 import type { PlanCatalog } from './plan-data'
 import { moveCursor, updateRunStep } from './plan-run'
 import type { PlanRun } from './plan-run'
-import { overrideStep, patientLabels, periodLabels } from './side-rule'
+import { overrideStep } from './side-rule'
 import type { PatientSex, PlanStep } from './side-rule'
 
 interface ExecutionProps {
@@ -17,8 +17,8 @@ interface ExecutionProps {
   setRun: Dispatch<SetStateAction<PlanRun | null>>
   catalog: PlanCatalog
   active: boolean
+  startWithSingleStep: boolean
   getTarget: (pointId: string, side: Side, body: PatientSex) => NeedleTarget | null
-  onBody: (body: PatientSex) => void
   onFocus: (target: NeedleTarget, scroll?: boolean) => void
   onPlace: (id: string, target: NeedleTarget, needle: NeedleSpec, step: PlanStep, durationMs: number | null, time: number) => string
   onExit: () => void
@@ -28,8 +28,9 @@ interface ExecutionProps {
 const statusLabels = { pending: '待执行', placed: '已进针', skipped: '已跳过' } as const
 const previewMs = 850
 
-export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody, onFocus, onPlace, onExit, onRecord }: ExecutionProps) {
+export function PlanExecution({ run, setRun, catalog, active, startWithSingleStep, getTarget, onFocus, onPlace, onExit, onRecord }: ExecutionProps) {
   const [error, setError] = useState('')
+  const [singleStep, setSingleStep] = useState(startWithSingleStep)
   const placedCursor = useRef(-1)
   const current = run.steps[run.cursor]
   const target = useMemo(() => current ? getTarget(current.pointId, current.side, run.sex) : null,
@@ -37,7 +38,7 @@ export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody,
   const ended = run.status === 'done' || run.status === 'cancelled'
   const config = current?.entry.needle ?? run.needle
   const point = current && catalog.points.get(current.pointId)
-  const warnings = point && config ? pointWarnings(point, config.depthCun) : []
+  const warnings = point ? pointWarnings(point) : []
   const completed = run.steps.filter((step) => step.status !== 'pending').length
   const focus = useEffectEvent((aim: NeedleTarget) => onFocus(aim, false))
 
@@ -63,7 +64,9 @@ export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody,
     setError('')
     const cursor = run.cursor
     edit((latest) => latest.cursor === cursor
-      ? updateRunStep(latest, { ...current, status: 'placed', completedAt: now }) : latest)
+      ? updateRunStep({ ...latest, status: singleStep ? 'paused' : latest.status },
+        { ...current, status: 'placed', completedAt: now }) : latest)
+    setSingleStep(false)
   }
 
   const placeFromTimer = useEffectEvent(placeCurrent)
@@ -88,12 +91,12 @@ export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody,
       <h3>{run.plan.name}</h3>
       <strong>{completed} / {run.steps.length}</strong>
     </div>
-    <p className="plan-note">{patientLabels[run.sex]} · {periodLabels[run.period]}</p>
     <progress value={completed} max={run.steps.length} aria-label="方案进度" />
     {!ended && current && <>
       <div className="execution-current">
         <span>{current.status === 'placed' ? '正在模拟' : '当前穴位'}</span>
         <strong>{current.name} · {sides[current.side]}</strong>
+        {config && <p className="plan-note">{config.diameterMm.toFixed(2)} × {config.lengthMm} mm · 进深 {config.depthMm} mm</p>}
         {current.changes.length > 0 && <p className="review-note">已记录临时改侧 · 原定{sides[current.originalSide]}</p>}
       </div>
       {current.status === 'pending' && <>
@@ -114,10 +117,13 @@ export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody,
         {error && <p className="plan-error" role="alert">{error}</p>}
       </>}
       <div className="plan-row-actions execution-actions">
-        {run.status === 'playing' ? <Button onClick={() => edit((latest) => ({ ...latest, status: 'paused' }))}>暂停播放</Button>
+        {run.status === 'playing' ? <Button onClick={() => {
+          setSingleStep(false)
+          edit((latest) => ({ ...latest, status: 'paused' }))
+        }}>暂停播放</Button>
           : <Button className="plan-primary" onClick={() => {
             setError('')
-            onBody(run.sex)
+            setSingleStep(false)
             edit((latest) => ({ ...latest, status: 'playing' }))
           }}>播放方案</Button>}
         <Button disabled={!target || current.status !== 'pending' || run.status === 'playing'} onClick={placeCurrent}>单步进针</Button>
@@ -135,7 +141,6 @@ export function PlanExecution({ run, setRun, catalog, active, getTarget, onBody,
       </div>
       {!target && current.status === 'pending' && <div className="plan-row-actions">
         <p className="plan-note">等待对应模型和穴位坐标。</p>
-        <Button onClick={() => onBody(run.sex)}>切到执行模型</Button>
       </div>}
     </>}
     {ended && <p className="plan-feedback" role="status">{run.status === 'done' ? '方案执行完成。' : '方案已结束。'}</p>}

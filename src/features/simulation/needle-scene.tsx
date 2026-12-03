@@ -48,7 +48,7 @@ export function NeedleMesh({ needle, dark }: { needle: SimulatedNeedle; dark: bo
   useFrame(draw)
 
   return (
-    <group ref={group} quaternion={rotation}>
+    <group ref={group} quaternion={rotation} renderOrder={2}>
       <mesh position-y={tipLength / 2}>
         <cylinderGeometry args={[radius, 0, tipLength, 6]} />
         <meshStandardMaterial color={dark ? '#e3f2f0' : '#325553'} roughness={0.3} />
@@ -57,7 +57,7 @@ export function NeedleMesh({ needle, dark }: { needle: SimulatedNeedle; dark: bo
         <cylinderGeometry args={[radius, radius, length - tipLength, 8]} />
         <meshStandardMaterial color={dark ? '#e3f2f0' : '#325553'} roughness={0.3} />
       </mesh>
-      <group ref={handle} position-y={length}>
+      <group ref={handle} position-y={length} renderOrder={2}>
         <mesh position-y={handleLength / 2}>
           <cylinderGeometry args={[0.0011, 0.0009, handleLength, 10]} />
           <meshStandardMaterial color={dark ? '#79c8b4' : '#286557'} roughness={0.44} />

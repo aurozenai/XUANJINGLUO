@@ -5,16 +5,16 @@ import {
 } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Button } from '@/components/ui/button'
-import { SimulationPanel, SimulationSummary } from '../simulation/simulation-panel'
+import { NeedleManagement, SimulationSummary, SingleNeedleForm } from '../simulation/simulation-panel'
 import { initialSimulation, simulationReducer, withdrawalMs } from '../simulation/simulation'
 import { PlanExecution } from '../plans/plan-execution'
 import { PlanLibrary } from '../plans/plan-library'
-import { createCatalog } from '../plans/plan-data'
-import type { Plan } from '../plans/plan-data'
-import { localId } from '../plans/plan-storage'
+import type { PlanLibraryEntry } from '../plans/plan-library'
+import { createCatalog, millimeterPlan, validEntry } from '../plans/plan-data'
+import { localId, planDb } from '../plans/plan-storage'
 import { resolvePlan } from '../plans/side-rule'
-import type { PatientSex, PlanStep, SideRule } from '../plans/side-rule'
-import type { PlanRun, RunSetup } from '../plans/plan-run'
+import type { PatientSex, PlanStep } from '../plans/side-rule'
+import type { PlanRun } from '../plans/plan-run'
 import { dataGeneration, persistRun, persistWithdrawals } from '../records/records-storage'
 import { TreatmentLibrary } from '../records/treatment-library'
 import { OfflineControls } from '../pwa/offline-controls'
@@ -22,8 +22,11 @@ import type { NeedleSpec, NeedleTarget, SimulationAction } from '../simulation/s
 import { assetUrl, bodyLabels, dangerLabels, normalizePointTerm, searchPoints, sides } from './data'
 import type { Acupoint, Atlas, Body, Meridian, PointKind, Side } from './data'
 import type { CameraAction, Marker, Orientation, View } from './body-scene'
+import { modelBodies } from './model-assets'
 import { useBodyLayout } from './use-body-layout'
 import { useSettings } from './settings'
+import { NeedleDefaultsDialog, PatientBar, PlanPicker, usePatientPeriod } from './workspace-controls'
+import type { ReactNode } from 'react'
 
 const BodyScene = lazy(() => import('./body-scene'))
 const defaultView: CameraAction = { view: 'front' }
@@ -63,7 +66,7 @@ function Heading({ onPlans, onRecords, ready }: { onPlans: () => void; onRecords
     <header className="shell-header">
       <div className="brand">
         <img src={assetUrl('favicon.svg')} alt="" width="38" height="38" />
-        <div><h1>玄经络</h1><p>人体经络图谱</p></div>
+        <div><h1>玄经络</h1><p>3D 模拟针灸</p></div>
       </div>
       <div className="header-controls">
         <Button className="plan-header-button" disabled={!ready} onClick={onPlans}><FileText size={15} aria-hidden="true" />方案库</Button>
@@ -80,7 +83,7 @@ function SafetyNotice({ open, onOpen, onClose }: { open: boolean; onOpen: () => 
   return (
     <footer className="safety-footer">
       <ShieldCheck size={16} aria-hidden="true" />
-      <span>本工具只作为临床辅助参考。女性和中性模型穴位为近似位置，穴位坐标仍需专业人员复核。</span>
+      <span>本工具只作为临床辅助参考。{modelBodies.includes('neutral') ? '女性和中性' : '女性'}模型穴位为近似位置，穴位坐标仍需专业人员复核。</span>
       <div className="safety-links">
         <OfflineControls open={open} onOpen={onOpen} onClose={onClose} />
         <a href={assetUrl('attributions.html')}>数据与许可 <ArrowUpRight size={12} aria-hidden="true" /></a>
@@ -89,7 +92,7 @@ function SafetyNotice({ open, onOpen, onClose }: { open: boolean; onOpen: () => 
   )
 }
 
-function Physiology({ point, side, meridian, approximate, canFocus, onSide, onFocus }: {
+function Physiology({ point, side, meridian, approximate, canFocus, onSide, onFocus, children }: {
   point: Acupoint
   side: Side
   meridian: Meridian | undefined
@@ -97,6 +100,7 @@ function Physiology({ point, side, meridian, approximate, canFocus, onSide, onFo
   canFocus: boolean
   onSide: (side: Side) => void
   onFocus: () => void
+  children: ReactNode
 }) {
   const needling = point.needling
   const depth = needling?.depthCun
@@ -122,6 +126,7 @@ function Physiology({ point, side, meridian, approximate, canFocus, onSide, onFo
         </div>
         <Button className="focus-button" disabled={!canFocus} onClick={onFocus}><Focus size={15} aria-hidden="true" />定位到穴位</Button>
       </div>
+      {children}
       <section className="detail-section">
         <h4>体表定位</h4>
         <p>{point.location}</p>
@@ -170,15 +175,16 @@ function OrientationLabels({ orientation }: { orientation: Orientation }) {
   }
 }
 
-function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary, onRecord }: {
+function Workspace({ atlas, generation, libraryMode, overlayOpen, onImport, onCloseLibrary, onRecord }: {
   atlas: Atlas
   generation: number
-  libraryOpen: boolean
+  libraryMode: PlanLibraryEntry | null
   overlayOpen: boolean
+  onImport: () => void
   onCloseLibrary: () => void
   onRecord: (runId: string) => void
 }) {
-  const { dark, layers, toggleLayer } = useSettings()
+  const { dark, layers, toggleLayer, showClothing, setClothing, sideRule, needleDefaults, setNeedleDefaults } = useSettings()
   const [active, setActive] = useState(new Set(['LI']))
   const [extra, setExtra] = useState(false)
   const [query, setQuery] = useState('')
@@ -186,24 +192,55 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
   const [action, setAction] = useState<CameraAction>(defaultView)
   const [orientation, setOrientation] = useState<Orientation>('front')
   const [activeView, setActiveView] = useState<View | null>('front')
-  const [body, setBody] = useState<Body>('male')
+  const [sex, setSex] = useState<PatientSex | ''>('')
+  const [neutralPreview, setNeutralPreview] = useState(false)
+  const body: Body = neutralPreview ? 'neutral' : sex || 'male'
   const { layout, available, failed } = useBodyLayout(body)
   const [readyScene, setReadyScene] = useState('')
-  const scene = `${body}:${Number(layers.skin)}${Number(layers.muscle)}${Number(layers.bone)}`
+  const clothingVisible = layers.skin && (body === 'neutral' || showClothing)
+  const scene = `${body}:${Number(layers.skin)}${Number(layers.muscle)}${Number(layers.bone)}${Number(clothingVisible)}`
   const ready = available && scene === readyScene
   const approximate = body !== 'male'
   const [showChannels, setShowChannels] = useState(false)
-  const [pane, setPane] = useState<'point' | 'simulation' | 'execution'>('point')
-  const showSimulation = pane === 'simulation'
+  const [pane, setPane] = useState<'point' | 'needles' | 'execution'>('point')
+  const [patient, setPatient] = useState('')
+  const { period, selectPeriod, periodNow } = usePatientPeriod(sideRule.cutoff)
+  const [defaultsOpen, setDefaultsOpen] = useState(false)
+  const [selectedPlanId, setSelectedPlanId] = useState('')
   const [run, setRun] = useState<PlanRun | null>(null)
+  const [startWithSingleStep, setStartWithSingleStep] = useState(false)
   const [auditError, setAuditError] = useState('')
   const [withdrawalError, setWithdrawalError] = useState('')
   const catalog = useMemo(() => createCatalog(atlas), [atlas])
+  const savedPlans = useLiveQuery(async () => {
+    try {
+      const plans = await planDb.plans.orderBy('updatedAt').reverse().toArray()
+      return { plans: plans.map(millimeterPlan), error: '' }
+    } catch {
+      return { plans: [], error: '本地方案库无法打开。请检查浏览器的站点存储权限。' }
+    }
+  }, [generation])
+  const selectedPlan = savedPlans?.plans.find(({ id }) => id === selectedPlanId)
+  const validPlan = selectedPlan && selectedPlan.entries.length > 0 && selectedPlan.entries.every((entry) => validEntry(entry, catalog))
+  const previewSteps = useMemo(() => {
+    if (!selectedPlan || !validPlan) return []
+    const steps = resolvePlan(selectedPlan, catalog, sideRule, sex || 'male', period)
+    if (sex) return steps
+    const alternate = resolvePlan(selectedPlan, catalog, sideRule, 'female', period)
+    return steps.map(({ name, side }, index) => ({ name, side: alternate[index].side === side ? side : null }))
+  }, [selectedPlan, validPlan, catalog, sideRule, sex, period])
   useEffect(() => {
     if (!run) return
     void persistRun(run, generation).then(() => setAuditError(''), () => setAuditError('本次执行进度写入本地存储失败。'))
   }, [run, generation])
   const [simulation, dispatch] = useReducer(simulationReducer, initialSimulation)
+  const hasNeedles = simulation.needles.some(({ withdrawnAt }) => withdrawnAt === null)
+  const runInProgress = run?.status === 'playing' || run?.status === 'paused'
+  const patientLocked = runInProgress || hasNeedles
+  const startBlocked = !validPlan ? '方案有不可用的条目，请在方案库编辑。'
+    : runInProgress ? '请先结束当前方案。'
+      : hasNeedles ? '请先给模型上的模拟针全部起针。'
+        : !sex ? '请先选择患者性别。' : !previewSteps.length ? '方案没有可执行的穴位。' : ''
   function dispatchSimulation(action: SimulationAction) {
     if (action.type === 'withdraw') {
       const rows = simulation.needles.flatMap((needle) => needle.execution && needle.withdrawnAt === null
@@ -289,17 +326,23 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
     if (!next) return
     const side = inputSide ?? (next.sideType === 'midline' ? 'M' : 'L')
     setSelection({ id, side })
+    showPane('point')
   }
 
-  function changeBody(next: Body) {
-    if (next === body) return
-    if (run?.status === 'playing') setRun({ ...run, status: 'paused' })
+  function changeSex(next: PatientSex | '') {
+    if (patientLocked) return
+    if ((next || 'male') !== body) setAction({ view: activeView ?? 'front' })
+    setSex(next)
+    setNeutralPreview(false)
+  }
+
+  function previewNeutral() {
+    if (patientLocked || neutralPreview) return
     setAction({ view: activeView ?? 'front' })
-    setBody(next)
+    setNeutralPreview(true)
   }
 
   function focusNeedle(needle: NeedleTarget, scroll = true) {
-    setBody(needle.body)
     setSelection({ id: needle.pointId, side: needle.side })
     setAction({ focus: needle.origin, normal: needle.normal })
     if (scroll) stageRef.current?.scrollIntoView({ block: 'nearest' })
@@ -310,16 +353,26 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
     setPane(next)
   }
 
-  function startRun(plan: Plan, setup: RunSetup, rule: SideRule) {
-    const steps = resolvePlan(plan, catalog, rule, setup.sex, setup.period)
-    if (!steps.length) throw new Error('方案没有可执行的穴位。')
+  function showNeedles() {
+    showPane('needles')
+    requestAnimationFrame(() => document.getElementById('simulation-needle-list')?.scrollIntoView({ block: 'nearest' }))
+  }
+
+  function startRun(singleStep: boolean) {
+    if (!selectedPlan || !sex || startBlocked) return
     const now = Date.now()
-    if (run?.status === 'playing' || run?.status === 'paused') {
-      void persistRun({ ...run, status: 'cancelled', finishedAt: now }, generation).catch(() => setAuditError('先前执行结束状态写入失败。'))
-    }
-    setRun({ ...setup, id: localId(), plan, rule, schemaVersion: 1, steps, cursor: 0, status: 'paused', startedAt: now })
-    setBody(setup.sex)
+    const runPeriod = periodNow(new Date(now))
+    const steps = resolvePlan(selectedPlan, catalog, sideRule, sex, runPeriod)
+    const patientId = patient.trim()
+    setStartWithSingleStep(singleStep)
+    setRun({
+      ...needleDefaults, sex, period: runPeriod, patient: patientId || undefined,
+      id: localId(), plan: selectedPlan, rule: sideRule, schemaVersion: 1,
+      steps, cursor: 0, status: 'playing', startedAt: now,
+    })
+    setNeutralPreview(false)
     setPane('execution')
+    stageRef.current?.scrollIntoView({ block: 'nearest' })
   }
 
   function placeRunNeedle(id: string, target: NeedleTarget, needle: NeedleSpec, step: PlanStep, durationMs: number | null, time: number) {
@@ -342,50 +395,10 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
   return (
     <>
     <main className="atlas-layout">
-      <aside className="library-rail" aria-label="图谱导航">
-        <div className="search-panel">
-          <label className="panel-heading" htmlFor="point-search"><Search size={17} aria-hidden="true" />穴位检索</label>
-          <div className="search-field">
-            <input
-              id="point-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
-              placeholder="名称、拼音、编号或别名" autoComplete="off"
-            />
-            {query && <Button className="search-clear icon-button" aria-label="清空搜索" onClick={() => setQuery('')}><X size={15} /></Button>}
-          </div>
-          {query.trim() && <div className="search-results">
-            <p role="status">{results.length + Number(Boolean(combination))} 个结果</p>
-            {(results.length > 0 || combination) && <ul>
-              {combination && <li className="combination-result">
-                <strong>{combination.name}</strong><span>组合穴</span>
-                <div>{combination.entries.map(({ pointId, side }) => (
-                  <button key={`${pointId}-${side ?? 'M'}`} type="button" onClick={() => selectPoint(pointId, side)}>{side === 'L' ? '左' : side === 'R' ? '右' : ''}{pointById.get(pointId)?.name}</button>
-                ))}</div>
-              </li>}
-              {results.map((item) => <li key={item.id}>
-                <button type="button" aria-pressed={selection.id === item.id} onClick={() => selectPoint(item.id)}>
-                  {item.name}<span>{item.kind === 'custom' ? '自定义穴' : item.code}</span>
-                </button>
-              </li>)}
-            </ul>}
-          </div>}
-        </div>
-        <div className={`channel-panel${showChannels ? ' channel-panel-open' : ''}`}>
-          <div className="channel-heading">
-            <h2 className="panel-heading"><Layers3 size={17} aria-hidden="true" />经络筛选</h2>
-            <button type="button" className="mobile-channels" onClick={() => setShowChannels(!showChannels)} aria-expanded={showChannels}>
-              经络筛选 <ChevronDown size={16} aria-hidden="true" />
-            </button>
-            <Button className="quiet-button" onClick={() => {
-              setActive(active.size === atlas.meridians.length ? new Set() : new Set(atlas.meridians.map(({ id }) => id)))
-            }}>{active.size === atlas.meridians.length ? '清空' : '全选'}</Button>
-          </div>
-          <div className="channel-scroll">
-            <ChannelList title="十二经脉" items={atlas.meridians.filter(({ type }) => type === 'primary')} active={active} onToggle={toggleChannel} />
-            <ChannelList title="奇经八脉" items={atlas.meridians.filter(({ type }) => type === 'vessel')} active={active} onToggle={toggleChannel} />
-            <Button className="extra-toggle" aria-pressed={extra} onClick={() => setExtra(!extra)}>经外奇穴与自定义穴{extra && <Eye size={14} aria-hidden="true" />}</Button>
-          </div>
-        </div>
-      </aside>
+      <PatientBar patient={patient} sex={sex} period={period} locked={patientLocked}
+        onPatient={setPatient} onSex={changeSex} onPeriod={selectPeriod} onSettings={() => setDefaultsOpen(true)} />
+      <PlanPicker plans={savedPlans} selected={selectedPlan} steps={previewSteps} blocked={startBlocked} hasNeedles={hasNeedles}
+        onSelect={setSelectedPlanId} onImport={onImport} onStart={startRun} onNeedles={showNeedles} />
 
       <section ref={stageRef} className="stage" aria-label="人体经络模型">
         <div className="stage-top">
@@ -394,8 +407,9 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
             {approximate && <span className="model-accuracy">近似位置</span>}
           </div>
           <div className="body-controls" role="group" aria-label="人体模型">
-            {(Object.keys(bodyLabels) as Body[]).map((item) => (
-              <Button key={item} aria-pressed={item === body} onClick={() => changeBody(item)}>{bodyLabels[item]}</Button>
+            {modelBodies.map((item) => (
+              <Button key={item} disabled={patientLocked} aria-pressed={item === (neutralPreview ? 'neutral' : sex)}
+                onClick={item === 'neutral' ? previewNeutral : () => changeSex(item)}>{bodyLabels[item]}</Button>
             ))}
           </div>
           <div className="layer-controls" role="group" aria-label="模型图层">
@@ -403,21 +417,66 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
               <Button key={layer} aria-pressed={layers[layer]} onClick={() => toggleLayer(layer)}>{layerLabels[layer]}</Button>
             ))}
           </div>
+          {body !== 'neutral' && <div className="clothing-controls" role="group" aria-label="衣物显示">
+            <Button aria-pressed={showClothing} onClick={() => setClothing(true)}>有衣物</Button>
+            <Button aria-pressed={!showClothing} onClick={() => setClothing(false)}>无衣物</Button>
+          </div>}
+        </div>
+        <div className="model-tools">
+          <div className="search-panel">
+            <div className="search-field">
+              <label className="sr-only" htmlFor="point-search">穴位检索</label>
+              <Search size={16} aria-hidden="true" />
+              <input
+                id="point-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)}
+                placeholder="搜索穴位" autoComplete="off"
+              />
+              {query && <Button className="search-clear icon-button" aria-label="清空搜索" onClick={() => setQuery('')}><X size={15} /></Button>}
+            </div>
+            {query.trim() && <div className="search-results">
+              <p role="status">{results.length + Number(Boolean(combination))} 个结果</p>
+              {(results.length > 0 || combination) && <ul>
+                {combination && <li className="combination-result">
+                  <strong>{combination.name}</strong><span>组合穴</span>
+                  <div>{combination.entries.map(({ pointId, side }) => (
+                    <button key={`${pointId}-${side ?? 'M'}`} type="button" onClick={() => selectPoint(pointId, side)}>{side === 'L' ? '左' : side === 'R' ? '右' : ''}{pointById.get(pointId)?.name}</button>
+                  ))}</div>
+                </li>}
+                {results.map((item) => <li key={item.id}>
+                  <button type="button" aria-pressed={selection.id === item.id} onClick={() => selectPoint(item.id)}>
+                    {item.name}<span>{item.kind === 'custom' ? '自定义穴' : item.code}</span>
+                  </button>
+                </li>)}
+              </ul>}
+            </div>}
+          </div>
+          <Button className="model-channel-toggle" onClick={() => setShowChannels(!showChannels)}
+            aria-controls="model-channels" aria-expanded={showChannels}>
+            <Layers3 size={15} aria-hidden="true" />经络筛选 <ChevronDown size={14} aria-hidden="true" />
+          </Button>
+          <div id="model-channels" className="channel-panel" hidden={!showChannels}>
+            <div className="channel-heading">
+              <h3 className="panel-heading">经络筛选</h3>
+              <Button className="quiet-button" onClick={() => {
+                setActive(active.size === atlas.meridians.length ? new Set() : new Set(atlas.meridians.map(({ id }) => id)))
+              }}>{active.size === atlas.meridians.length ? '清空' : '全选'}</Button>
+            </div>
+            <div className="channel-scroll">
+              <ChannelList title="十二经脉" items={atlas.meridians.filter(({ type }) => type === 'primary')} active={active} onToggle={toggleChannel} />
+              <ChannelList title="奇经八脉" items={atlas.meridians.filter(({ type }) => type === 'vessel')} active={active} onToggle={toggleChannel} />
+              <Button className="extra-toggle" aria-pressed={extra} onClick={() => setExtra(!extra)}>经外奇穴与自定义穴{extra && <Eye size={14} aria-hidden="true" />}</Button>
+            </div>
+          </div>
         </div>
         <div className="stage-visual">
           {failed && <div className="scene-message" role="alert">人体坐标无法载入。请运行 npm run setup 后刷新，或切换人体模型。</div>}
           {!ready && !failed && <div className="scene-message" role="status">正在载入 3D 模型…</div>}
           <Suspense fallback={null}>
-            <BodyScene body={available ? body : null} heightMm={layout?.heightMm ?? 1710} layers={layers} markers={markers} needles={visibleNeedles} selected={selected} paths={paths} action={action} dark={dark}
+            <BodyScene body={available ? body : null} heightMm={layout?.heightMm ?? 1710} layers={layers} clothingVisible={clothingVisible} markers={markers} needles={visibleNeedles} selected={selected} paths={paths} action={action} dark={dark}
               onSelect={selectPoint} onOrient={setOrientation} onView={setActiveView} onReady={markReady} />
           </Suspense>
           <div className="orientation" aria-label="患者左右方向"><OrientationLabels orientation={orientation} /></div>
-          <SimulationSummary state={simulation} onOpen={() => {
-            showPane('simulation')
-            requestAnimationFrame(() => {
-              document.getElementById('simulation-needle-list')?.scrollIntoView({ block: 'nearest' })
-            })
-          }} />
+          <SimulationSummary state={simulation} onOpen={showNeedles} />
           <div className="zoom-controls" role="group" aria-label="缩放模型">
             <Button className="icon-button" aria-label="放大" title="放大" onClick={() => setAction({ zoom: 0.82 })}><Plus size={16} /></Button>
             <Button className="icon-button" aria-label="缩小" title="缩小" onClick={() => setAction({ zoom: 1 / 0.82 })}><Minus size={16} /></Button>
@@ -440,25 +499,24 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
 
       <aside className="detail-rail" aria-label="穴位与模拟">
         <div className="detail-heading">
-          <h2 className="panel-heading"><Crosshair size={17} aria-hidden="true" />{pane === 'execution' ? '方案进度' : showSimulation ? '模拟针刺' : '穴位详情'}</h2>
+          <h2 className="panel-heading"><Crosshair size={17} aria-hidden="true" />
+            {pane === 'execution' ? '方案进度' : pane === 'needles' ? '留针与起针' : '穴位与下针'}
+          </h2>
           <div className="detail-heading-actions">
             {run && pane !== 'execution' && <Button onClick={() => showPane('execution')}>方案进度</Button>}
-            <Button className="simulation-toggle" aria-controls="simulation-pane" aria-expanded={showSimulation} onClick={() => showPane(showSimulation ? 'point' : 'simulation')}>
-              {showSimulation ? '返回穴位' : '模拟针刺'}
-            </Button>
+            {pane !== 'point' && <Button onClick={() => showPane('point')}>单穴下针</Button>}
+            {pane !== 'needles' && <Button onClick={showNeedles}>留针与起针</Button>}
           </div>
         </div>
         <div className="detail-scroll">
-          <div id="simulation-pane" hidden={!showSimulation}>
-            {point && <SimulationPanel point={point} body={body} side={selection.side} target={target} ready={ready}
-              state={simulation} dispatch={dispatchSimulation} onSide={(side) => selectPoint(point.id, side)}
-              onPlace={focusNeedle} onLocate={focusNeedle} />}
+          <div hidden={pane !== 'needles'}>
+            <NeedleManagement state={simulation} dispatch={dispatchSimulation} onLocate={focusNeedle} />
             {withdrawalError && <p className="plan-error" role="alert">{withdrawalError}</p>}
           </div>
           <div hidden={pane !== 'execution'}>
             {run && <PlanExecution key={run.id} run={run} setRun={setRun} catalog={catalog}
-              active={pane === 'execution' && !overlayOpen} getTarget={getRunTarget} onBody={setBody}
-              onFocus={focusNeedle} onPlace={placeRunNeedle} onExit={() => showPane('simulation')}
+              active={pane === 'execution' && !overlayOpen && !defaultsOpen} startWithSingleStep={startWithSingleStep} getTarget={getRunTarget}
+              onFocus={focusNeedle} onPlace={placeRunNeedle} onExit={showNeedles}
               onRecord={() => {
                 void persistRun(run, generation).then(() => onRecord(run.id), () => setAuditError('无法读取本次执行。请检查本地存储后重试。'))
               }} />}
@@ -471,7 +529,11 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
                 if (!selectedPosition) return
                 setAction({ focus: selectedPosition })
                 stageRef.current?.scrollIntoView({ block: 'nearest' })
-              }} />}
+              }}>
+              <SingleNeedleForm key={`${point.id}:${JSON.stringify(needleDefaults)}`} point={point} target={target} ready={ready}
+                lockedReason={!sex ? '请先选择患者性别。' : sex !== body ? '请切换到当前患者对应的人体模型。' : ''}
+                defaults={needleDefaults} state={simulation} dispatch={dispatchSimulation} onPlace={focusNeedle} />
+            </Physiology>}
             {vessels.length > 0 && <section className="vessel-details" aria-label="奇经八脉详情">
               <h3>奇经八脉</h3>
               {vessels.map((vessel) => {
@@ -492,7 +554,10 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
         </div>
       </aside>
     </main>
-    {libraryOpen && <PlanLibrary catalog={catalog} generation={generation} onClose={onCloseLibrary} onRun={startRun} />}
+    {libraryMode && <PlanLibrary initialMode={libraryMode} catalog={catalog} generation={generation}
+      results={savedPlans} onClose={onCloseLibrary} />}
+    {defaultsOpen && <NeedleDefaultsDialog defaults={needleDefaults} onClose={() => setDefaultsOpen(false)}
+      onSave={(defaults) => { setNeedleDefaults(defaults); setDefaultsOpen(false) }} />}
     </>
   )
 }
@@ -500,7 +565,7 @@ function Workspace({ atlas, generation, libraryOpen, overlayOpen, onCloseLibrary
 export function App() {
   const dark = useSettings((settings) => settings.dark)
   const [atlas, setAtlas] = useState<Atlas>()
-  const [libraryOpen, setLibraryOpen] = useState(false)
+  const [libraryMode, setLibraryMode] = useState<PlanLibraryEntry | null>(null)
   const [recordPanel, setRecordPanel] = useState<string | null | undefined>()
   const [offlineOpen, setOfflineOpen] = useState(false)
   const storedGeneration = useLiveQuery(() => dataGeneration().catch(() => 0), [])
@@ -510,7 +575,7 @@ export function App() {
     if (storedGeneration === undefined) return
     if (previousGeneration.current !== undefined && generation > previousGeneration.current) {
       useSettings.getState().resetPreferences()
-      setLibraryOpen(false)
+      setLibraryMode(null)
     }
     previousGeneration.current = generation
   }, [generation, storedGeneration])
@@ -537,10 +602,10 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <Heading ready={Boolean(atlas)} onPlans={() => setLibraryOpen(true)} onRecords={() => setRecordPanel(null)} />
-      {atlas ? <Workspace key={generation} atlas={atlas} generation={generation} libraryOpen={libraryOpen}
-        overlayOpen={libraryOpen || recordPanel !== undefined || offlineOpen}
-        onCloseLibrary={() => setLibraryOpen(false)} onRecord={setRecordPanel} /> : <main className="app-status">
+      <Heading ready={Boolean(atlas)} onPlans={() => setLibraryMode('library')} onRecords={() => setRecordPanel(null)} />
+      {atlas ? <Workspace key={generation} atlas={atlas} generation={generation} libraryMode={libraryMode}
+        overlayOpen={Boolean(libraryMode) || recordPanel !== undefined || offlineOpen}
+        onImport={() => setLibraryMode('import')} onCloseLibrary={() => setLibraryMode(null)} onRecord={setRecordPanel} /> : <main className="app-status">
         {failed
           ? <div role="alert"><h2>图谱数据无法载入</h2><p>请在项目目录运行 <code>npm run setup</code> 后刷新页面。</p></div>
           : <p role="status">正在载入图谱数据…</p>}

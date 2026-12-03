@@ -7,7 +7,7 @@ import { sides } from '../atlas/data'
 import { useSettings } from '../atlas/settings'
 import type { PlanRun } from '../plans/plan-run'
 import { downloadLocalFile, planDb } from '../plans/plan-storage'
-import { patientLabels, periodLabels } from '../plans/side-rule'
+import { patientLabels } from '../plans/side-rule'
 import { clearLocalData, exportLocalBackup, saveTreatment } from './records-storage'
 import { displayRetention, filterTreatments, isRecordableRun, localDateTime, measuredRetention, usedPoints } from './treatment-data'
 import type { NeedleWithdrawal, TreatmentRecord, UsedPoint } from './treatment-data'
@@ -27,7 +27,7 @@ function TreatmentForm({ run, existing, withdrawals, generation, onSaved }: {
   generation: number
   onSaved: () => void
 }) {
-  const [patient, setPatient] = useState(existing?.patient ?? '')
+  const [patient, setPatient] = useState(existing?.patient ?? run.patient ?? '')
   const [occurredAt, setOccurredAt] = useState(localDateTime(existing?.occurredAt ?? run.startedAt))
   const [notes, setNotes] = useState(existing?.notes ?? '')
   const [seconds, setSeconds] = useState<string | null>(existing?.retentionSource === 'entered' ? String(existing.retentionMs / 1000) : null)
@@ -55,7 +55,7 @@ function TreatmentForm({ run, existing, withdrawals, generation, onSaved }: {
       setBusy(false)
     }
   }}>
-    <div className="plan-section-heading"><h3>{run.plan.name}</h3><span>{patientLabels[run.sex]} · {periodLabels[run.period]}</span></div>
+    <div className="plan-section-heading"><h3>{run.plan.name}</h3></div>
     <div className="plan-fields">
       <label>患者代号或姓名<input value={patient} onChange={(e) => setPatient(e.target.value)} required autoComplete="off" /></label>
       <label>治疗日期和时间<input type="datetime-local" step="1" value={occurredAt} onChange={(e) => setOccurredAt(e.target.value)} required /></label>
@@ -130,8 +130,8 @@ export function TreatmentLibrary({ initialRunId, generation, onClose }: {
     setNotice('')
     setError('')
     try {
-      const { dark, sideRule } = useSettings.getState()
-      const backup = await exportLocalBackup({ dark, sideRule })
+      const { dark, sideRule, needleDefaults, showClothing } = useSettings.getState()
+      const backup = await exportLocalBackup({ dark, sideRule, needleDefaults, showClothing })
       downloadLocalFile(`玄经络本地备份-${localDateTime(backup.exportedAt).slice(0, 10)}`, JSON.stringify(backup, null, 2), 'json')
       setNotice('备份已生成。')
     } catch {

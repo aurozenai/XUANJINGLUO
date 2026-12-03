@@ -16,7 +16,7 @@ export interface PlanEntry {
 
 export interface Plan {
   id: string
-  schemaVersion: 1
+  schemaVersion: 1 | 2
   name: string
   tags: string[]
   entries: PlanEntry[]
@@ -50,15 +50,6 @@ export interface PlanCatalog {
   matches: (value: string) => string[]
   name: (ref: string) => string
 }
-
-export const examplePlans = `1、美白养颜
-合谷、内关（单侧）、大陵穴、足三里、血海穴、太冲穴
-2、胖人健脾
-内关穴（单侧）、大陵穴、行间穴、丰隆穴、中脘穴、
-3、瘦人健脾
-阴陵穴、太白穴、三阴交、腹五针、大鱼际穴、大陵穴
-4、法令纹
-内关穴、合谷穴、曲池穴、阴陵泉、公孙穴、复溜穴、大鱼际穴`
 
 export function createCatalog(atlas: Atlas): PlanCatalog {
   const points = new Map(atlas.points.map((point) => [point.id, point]))
@@ -205,12 +196,27 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value)
 }
 
+function normalizeNeedle(value: unknown, legacy: boolean): unknown {
+  if (!isRecord(value) || !('depthCun' in value)) return value
+  const { depthCun, ...needle } = value
+  // Version 1 used a fixed scale for its animation.
+  return { ...needle, depthMm: needle.depthMm ?? (legacy && typeof depthCun === 'number' ? depthCun * 25 : undefined) }
+}
+
+export function millimeterPlan(plan: Plan): Plan {
+  if (plan.schemaVersion === 2) return plan
+  return { ...plan, schemaVersion: 2, entries: plan.entries.map((entry) => ({
+    ...entry, needle: normalizeNeedle(entry.needle, true) as NeedleSpec | undefined,
+  })) }
+}
+
 export function importPlanJson(input: string, catalog: PlanCatalog): PlanDraft[] {
   const parsed: unknown = JSON.parse(input)
   const values = isRecord(parsed) && 'plans' in parsed ? parsed.plans : Array.isArray(parsed) ? parsed : [parsed]
   if (!Array.isArray(values) || values.length === 0) throw new Error('JSON 中没有方案。')
   return values.map((value, index) => {
-    if (!isRecord(value) || value.schemaVersion !== 1 || typeof value.name !== 'string' || !Array.isArray(value.entries)) {
+    if (!isRecord(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2)
+      || typeof value.name !== 'string' || !Array.isArray(value.entries)) {
       throw new Error(`第 ${index + 1} 份方案的 JSON 格式或版本不受支持。`)
     }
     const tags = Array.isArray(value.tags) ? value.tags.filter((tag): tag is string => typeof tag === 'string') : []
@@ -220,11 +226,11 @@ export function importPlanJson(input: string, catalog: PlanCatalog): PlanDraft[]
       if (!recognized.entry) return recognized
       const entry = {
         ...recognized.entry, sideMode: row.sideMode === undefined ? 'auto' : row.sideMode as SideMode,
-        needle: row.needle as NeedleSpec | undefined, retentionMs: row.retentionMs as number | undefined,
+        needle: normalizeNeedle(row.needle, value.schemaVersion === 1) as NeedleSpec | undefined,
+        retentionMs: row.retentionMs as number | undefined,
         manipulation: row.manipulation as Manipulation | undefined,
       } satisfies PlanEntry
-      const badNeedle = row.needle !== undefined && !isRecord(row.needle)
-      const issues: ReviewIssue[] = badNeedle || !validEntry(entry, catalog)
+      const issues: ReviewIssue[] = !validEntry(entry, catalog)
         ? [...recognized.issues, 'invalid'] : recognized.issues
       return { ...recognized, raw: catalog.name(entry.ref), entry: issues.includes('invalid') ? null : entry, issues }
     })

@@ -2,8 +2,7 @@ import type { Acupoint, Body, Position, Side } from '../atlas/data'
 import { dangerLabels } from '../atlas/data'
 
 export const needleDiameters = [0.16, 0.18, 0.20, 0.25, 0.30, 0.35] as const
-export const needleLengths = [{ mm: 13, cun: 0.5 }, { mm: 25, cun: 1 }, { mm: 40, cun: 1.5 },
-  { mm: 50, cun: 2 }, { mm: 75, cun: 3 }] as const
+export const needleLengths = [13, 25, 40, 50, 75] as const
 
 export const methods = {
   straight: { name: '直刺', angle: 90 },
@@ -14,7 +13,6 @@ export const methods = {
 export const manipulations = { lift: '提插', twist: '捻转', reinforce: '补法', reduce: '泻法' } as const
 export type Method = keyof typeof methods
 export type Manipulation = keyof typeof manipulations
-export const visualMmPerCun = 25
 export const insertionMs = 650
 export const withdrawalMs = 420
 export const manipulationMs = 2300
@@ -22,11 +20,20 @@ const tipClearanceMm = 10
 
 export interface NeedleSpec {
   diameterMm: typeof needleDiameters[number]
-  lengthMm: typeof needleLengths[number]['mm']
+  lengthMm: typeof needleLengths[number]
   method: Method
   angle: number
   azimuth: number
-  depthCun: number
+  depthMm: number
+}
+
+export const defaultNeedle: NeedleSpec = {
+  diameterMm: 0.30, lengthMm: 40, method: 'straight', angle: 90, azimuth: 0, depthMm: 15,
+}
+
+export interface NeedleDefaults {
+  needle: NeedleSpec
+  retentionMs?: number
 }
 
 export interface NeedleTarget {
@@ -66,11 +73,13 @@ export type SimulationAction =
   | { type: 'global'; deadline: number | null }
   | { type: 'prune'; time: number }
 
-export function isValidNeedleSpec(spec: NeedleSpec) {
-  const { diameterMm, lengthMm, method, angle, azimuth, depthCun } = spec
-  return needleDiameters.includes(diameterMm) && needleLengths.some(({ mm }) => mm === lengthMm)
-    && Object.hasOwn(methods, method) && angle > 0 && angle <= 90 && azimuth >= 0 && azimuth <= 360
-    && depthCun > 0 && depthCun * visualMmPerCun <= lengthMm
+export function isValidNeedleSpec(value: unknown): value is NeedleSpec {
+  if (!value || typeof value !== 'object') return false
+  const { diameterMm, lengthMm, method, angle, azimuth, depthMm } = value as NeedleSpec
+  return needleDiameters.includes(diameterMm) && needleLengths.includes(lengthMm)
+    && Object.hasOwn(methods, method) && Number.isFinite(angle) && angle > 0 && angle <= 90
+    && Number.isFinite(azimuth) && azimuth >= 0 && azimuth <= 360
+    && Number.isFinite(depthMm) && depthMm > 0 && depthMm <= lengthMm
 }
 
 export function simulationReducer(state: SimulationState, action: SimulationAction): SimulationState {
@@ -103,14 +112,10 @@ export function simulationReducer(state: SimulationState, action: SimulationActi
   }
 }
 
-export function pointWarnings(point: Acupoint, depthCun: number) {
+export function pointWarnings(point: Acupoint) {
   const warnings: string[] = []
   if (point.danger) warnings.push(`危险提示 · ${dangerLabels[point.danger] ?? point.danger}`)
   if (point.needling?.method === '不针刺') warnings.push('资料标记为不针刺。')
-  if (point.needling?.depthCun && depthCun > point.needling.depthCun[1]) {
-    warnings.push(`模拟深度超过待复核参考上限（${point.needling.depthCun[1]} 寸）。`)
-  }
-  if (!point.needling?.depthCun && point.needling?.method !== '不针刺') warnings.push('此穴暂无可比对的深度参考。')
   return [...warnings, ...point.cautions]
 }
 
@@ -137,7 +142,7 @@ function eased(progress: number) {
 }
 
 export function needleFrame(needle: SimulatedNeedle, now: number, reducedMotion = false) {
-  const depth = needle.depthCun * visualMmPerCun
+  const depth = needle.depthMm
   const sampled = needle.withdrawnAt ?? now
   const inserted = reducedMotion ? 1 : eased((sampled - needle.placedAt) / insertionMs)
   let tipMm = -tipClearanceMm + (depth + tipClearanceMm) * inserted

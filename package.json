@@ -1,8 +1,8 @@
 {
   "name": "xuanjingluo",
   "private": true,
-  "version": "2.0.0",
-  "description": "玄经络 v2 — 针灸师临床辅助 Web 应用",
+  "version": "1.0.3",
+  "description": "玄经络 — 针灸师临床辅助 Web 应用",
   "type": "module",
   "scripts": {
     "setup": "npm run data:fetch && npm run data:build",

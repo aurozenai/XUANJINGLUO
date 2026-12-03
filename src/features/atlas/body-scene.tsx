@@ -4,12 +4,11 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, useGLTF } from '@react-three/drei'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import {
-  Color, DoubleSide, Mesh, Object3D, PerspectiveCamera, Vector3,
+  Color, DoubleSide, FrontSide, Mesh, Object3D, PerspectiveCamera, Vector3,
 } from 'three'
 import type { InstancedMesh, MeshStandardMaterial } from 'three'
 import { NeedleMesh, surfaceTangent } from '../simulation/needle-scene'
 import type { SimulatedNeedle } from '../simulation/simulation'
-import { isCoveredByGarment } from './acu361-display'
 import { modelAsset } from './model-assets'
 import { assetUrl, bodyLabels } from './data'
 import type { Body, Layer, Position, Side } from './data'
@@ -28,6 +27,7 @@ interface Props {
   body: Body | null
   heightMm: number
   layers: Record<Layer, boolean>
+  clothingVisible: boolean
   markers: Marker[]
   needles: SimulatedNeedle[]
   selected: Marker | null
@@ -46,72 +46,44 @@ const viewVectors: Record<View, [number, number, number]> = {
 
 const modelColors = {
   skin: ['#dfc2a2', '#d8bea1'],
+  femaleSkin: ['#d8baa9', '#caa995'],
   garment: ['#afa296', '#867d71'],
+  boxerShorts: ['#586e69', '#68847d'],
   muscle: ['#ad6054', '#b66f63'],
   bone: ['#e5d8c2', '#dbcbb0'],
 } as const
 
-type Model = keyof typeof modelColors
-
-// The Acu361 display garment makes room for clipping the underlying skin in this volume.
-function trimCoveredSkin(mesh: Mesh) {
-  const geometry = mesh.geometry.clone()
-  const positions = geometry.getAttribute('position')
-  const index = geometry.getIndex()
-  if (!index) return geometry
-
-  const vertex = new Vector3()
-  const covered = new Uint8Array(positions.count)
-  for (let i = 0; i < positions.count; i++) {
-    const { x, y, z } = vertex.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld)
-    covered[i] = Number(isCoveredByGarment(x, y, z))
-  }
-  const visible: number[] = []
-  for (let i = 0; i < index.count; i += 3) {
-    const [a, b, c] = [index.getX(i), index.getX(i + 1), index.getX(i + 2)]
-    if (!covered[a] && !covered[b] && !covered[c]) visible.push(a, b, c)
-  }
-  geometry.setIndex(visible)
-  return geometry
-}
+type Model = Layer | 'garment'
 
 function BodyLayer({ model, body, dark, translucent = false }: { model: Model; body: Body; dark: boolean; translucent?: boolean }) {
   const { scene } = useGLTF(assetUrl(modelAsset(body, model)), false)
-  const needsTrim = model === 'skin' && body === 'male'
+  const boxerShorts = model === 'garment' && body !== 'neutral'
+  const color = boxerShorts ? modelColors.boxerShorts
+    : body === 'female' && model === 'skin' ? modelColors.femaleSkin : modelColors[model]
   const material = useRef<MeshStandardMaterial>(null)
-  const copy = useMemo(() => {
-    const clone = scene.clone(true)
-    if (needsTrim) {
-      clone.updateMatrixWorld()
-      clone.traverse((object) => {
-        if (object instanceof Mesh) object.geometry = trimCoveredSkin(object)
-      })
-    }
-    return clone
-  }, [needsTrim, scene])
-  useEffect(() => () => {
-    if (needsTrim) {
-      copy.traverse((object) => {
-        if (object instanceof Mesh) object.geometry.dispose()
-      })
-    }
-  }, [copy, needsTrim])
+  const copy = useMemo(() => scene.clone(true), [scene])
   useLayoutEffect(() => {
     copy.traverse((object) => {
-      if (object instanceof Mesh && material.current) object.material = material.current
+      if (!(object instanceof Mesh) || !material.current) return
+      object.material = material.current
+      if (boxerShorts) {
+        // The skin still occludes far-side markers and intercepts clicks.
+        object.renderOrder = 1
+        object.raycast = () => {}
+      }
     })
-  }, [copy])
+  }, [copy, boxerShorts])
 
   return (
     <group scale={0.001} onClick={(event) => event.stopPropagation()}>
       <meshStandardMaterial
         ref={material}
-        color={modelColors[model][dark ? 1 : 0]}
-        side={DoubleSide}
-        roughness={0.9}
-        transparent={translucent}
-        opacity={translucent ? 0.2 : 1}
-        depthWrite={!translucent}
+        color={color[dark ? 1 : 0]}
+        side={boxerShorts ? FrontSide : DoubleSide}
+        roughness={model === 'skin' && body === 'female' ? 0.96 : 0.9}
+        transparent={translucent || boxerShorts}
+        opacity={boxerShorts ? 0.52 : translucent ? 0.2 : 1}
+        depthWrite={!translucent && !boxerShorts}
       />
       <primitive object={copy} />
     </group>
@@ -138,7 +110,7 @@ function PlottedPoints({ markers, onSelect, radius }: Pick<Props, 'markers' | 'o
 
   if (markers.length === 0) return null
   return (
-    <instancedMesh key={markers.length} ref={mesh} args={[undefined, undefined, markers.length]} onClick={(event) => {
+    <instancedMesh renderOrder={2} key={markers.length} ref={mesh} args={[undefined, undefined, markers.length]} onClick={(event) => {
       if (event.delta > 5 || event.instanceId == null) return
       const marker = markers[event.instanceId]
       if (marker) {
@@ -166,7 +138,7 @@ function PathLine({ positions, color, schematic }: Props['paths'][number]) {
     return new Float32Array(pairs)
   }, [positions, schematic])
   return (
-    <lineSegments>
+    <lineSegments renderOrder={2}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[coordinates, 3]} />
       </bufferGeometry>
@@ -235,7 +207,7 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null
 }
 
-function SceneContent({ body, heightMm, layers, markers, needles, selected, paths, action, dark, onSelect, onOrient, onView, onReady }: Props) {
+function SceneContent({ body, heightMm, layers, clothingVisible, markers, needles, selected, paths, action, dark, onSelect, onOrient, onView, onReady }: Props) {
   const innerLayer = layers.bone || layers.muscle
   return (
     <>
@@ -246,10 +218,8 @@ function SceneContent({ body, heightMm, layers, markers, needles, selected, path
       {body && <Suspense fallback={null}>
         {layers.bone && <BodyLayer model="bone" body={body} dark={dark} />}
         {layers.muscle && <BodyLayer model="muscle" body={body} dark={dark} translucent={layers.bone} />}
-        {layers.skin && <>
-          <BodyLayer model="skin" body={body} dark={dark} translucent={innerLayer} />
-          {body !== 'female' && <BodyLayer model="garment" body={body} dark={dark} />}
-        </>}
+        {layers.skin && <BodyLayer model="skin" body={body} dark={dark} translucent={innerLayer} />}
+        {clothingVisible && <BodyLayer model="garment" body={body} dark={dark} />}
         <Ready key={body} onReady={onReady} />
         {paths.map((path) => <PathLine key={path.id} {...path} />)}
         <PlottedPoints markers={markers} onSelect={onSelect} radius={'focus' in action && action.normal ? 0.002 : 0.005} />
@@ -257,11 +227,11 @@ function SceneContent({ body, heightMm, layers, markers, needles, selected, path
         {selected && <group position={selected.position.map((axis) => axis / 1000) as Position}>
           <mesh renderOrder={3}>
             <sphereGeometry args={[0.011, 16, 10]} />
-            <meshBasicMaterial color={dark ? '#ffd9a0' : '#fff4dc'} depthTest={false} depthWrite={false} transparent opacity={0.95} />
+            <meshBasicMaterial color={dark ? '#ffd9a0' : '#fff4dc'} depthTest={body === 'female'} depthWrite={false} transparent opacity={0.95} />
           </mesh>
           <mesh renderOrder={4}>
             <sphereGeometry args={[0.006, 16, 10]} />
-            <meshBasicMaterial color="#b34b36" depthTest={false} depthWrite={false} transparent />
+            <meshBasicMaterial color="#b34b36" depthTest={body === 'female'} depthWrite={false} transparent />
           </mesh>
         </group>}
       </Suspense>}

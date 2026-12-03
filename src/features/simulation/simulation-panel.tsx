@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Dispatch, FormEvent } from 'react'
 import { AlertTriangle, Crosshair, Timer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { bodyLabels, sides } from '../atlas/data'
-import type { Acupoint, Body, Side } from '../atlas/data'
+import type { Acupoint } from '../atlas/data'
+import { fromNeedleFields, NeedleFields, toNeedleFields } from '../plans/needle-fields'
 import {
-  formatCountdown, isValidNeedleSpec, manipulations, methods, needleDiameters, needleLengths, parseMinutes, pointWarnings,
-  remainingSeconds, visualMmPerCun,
+  formatCountdown, manipulations, methods, parseMinutes, pointWarnings, remainingSeconds,
 } from './simulation'
 import type {
-  Manipulation, Method, NeedleSpec, NeedleTarget, SimulatedNeedle, SimulationAction, SimulationState,
+  Manipulation, NeedleDefaults, NeedleTarget, SimulationAction, SimulationState,
 } from './simulation'
 
 function useClock(state: SimulationState) {
@@ -56,94 +56,70 @@ export function SimulationSummary({ state, onOpen }: { state: SimulationState; o
   </div>
 }
 
-interface PanelProps {
+export function SingleNeedleForm({ point, target, ready, lockedReason, defaults, state, dispatch, onPlace }: {
   point: Acupoint
-  body: Body
-  side: Side
   target: NeedleTarget | null
   ready: boolean
+  lockedReason: string
+  defaults: NeedleDefaults
   state: SimulationState
   dispatch: Dispatch<SimulationAction>
-  onSide: (side: Side) => void
   onPlace: (target: NeedleTarget) => void
-  onLocate: (target: NeedleTarget) => void
-}
-
-export function SimulationPanel({ point, body, side, target, ready, state, dispatch, onSide, onPlace, onLocate }: PanelProps) {
+}) {
+  const needleId = useId()
   const needleSequence = useRef(0)
-  const [diameterMm, setDiameter] = useState<NeedleSpec['diameterMm']>(0.25)
-  const [lengthMm, setLength] = useState<NeedleSpec['lengthMm']>(25)
-  const [method, setMethod] = useState<Method>('straight')
-  const [angle, setAngle] = useState('90')
-  const [azimuth, setAzimuth] = useState('0')
-  const [depth, setDepth] = useState('')
-  const [needleMinutes, setNeedleMinutes] = useState('')
-  const [globalMinutes, setGlobalMinutes] = useState('')
-  const now = useClock(state)
-  const pointSides: Side[] = point.sideType === 'midline' ? ['M'] : ['L', 'R']
-  const depthCun = Number(depth)
-  const durationMs = parseMinutes(needleMinutes)
-  const globalDurationMs = parseMinutes(globalMinutes)
-  const beyondLength = depthCun * visualMmPerCun > lengthMm
-  const warnings = pointWarnings(point, depthCun)
-  const occupied = state.needles.some((needle) => needle.body === body && needle.pointId === point.id && needle.side === side)
-  const spec: NeedleSpec = { diameterMm, lengthMm, method, depthCun, angle: angle === '' ? NaN : Number(angle), azimuth: azimuth === '' ? NaN : Number(azimuth) }
-  const canPlace = ready && target && !occupied && isValidNeedleSpec(spec) && !Number.isNaN(durationMs)
-  const hasActive = state.needles.some(({ withdrawnAt }) => withdrawnAt === null)
+  const [fields, setFields] = useState(() => toNeedleFields(defaults.needle, defaults.retentionMs))
+  const { needle, retentionMs, validDuration } = fromNeedleFields(fields)
+  const beyondLength = Number(fields.depth) > fields.lengthMm
+  const warnings = pointWarnings(point)
+  const occupied = target && state.needles.some((item) =>
+    item.body === target.body && item.pointId === target.pointId && item.side === target.side)
+  const canPlace = ready && target && !lockedReason && !occupied && needle && validDuration
 
   function place(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!canPlace || !target) return
+    if (!canPlace) return
     dispatch({
-      type: 'place', id: String(++needleSequence.current), time: Date.now(), durationMs,
-      input: { ...target, ...spec },
+      type: 'place', id: `manual:${needleId}:${++needleSequence.current}`, time: Date.now(),
+      durationMs: retentionMs ?? null, input: { ...target, ...needle },
     })
     onPlace(target)
   }
 
+  return <form className="simulation-settings single-needle-form" aria-label="单穴下针" onSubmit={place}>
+    <div className="single-needle-actions">
+      <Button className="simulation-primary" type="submit" disabled={!canPlace}>模拟进针</Button>
+      {needle && <span className="simulation-help">{needle.diameterMm.toFixed(2)} × {needle.lengthMm} mm · 进深 {needle.depthMm} mm</span>}
+    </div>
+    <details className="single-needle-fields entry-options">
+      <summary>本针参数</summary>
+      <NeedleFields value={fields} onChange={setFields} />
+    </details>
+    {(warnings.length > 0 || beyondLength) && <div className="caution" aria-live="polite">
+      <AlertTriangle size={15} aria-hidden="true" />
+      <div><strong>模拟提示</strong><ul>
+        {beyondLength && <li>模拟深度超过当前针长。</li>}
+        {warnings.map((warning, index) => <li key={index}>{warning}</li>)}
+      </ul></div>
+    </div>}
+    {lockedReason && <p className="simulation-help">{lockedReason}</p>}
+    {ready && !target && <p className="simulation-help">缺少此穴的皮面方向数据。可运行 npm run data:build 后刷新。</p>}
+    {occupied && <p className="simulation-help">当前体侧已有模拟针。</p>}
+  </form>
+}
+
+export function NeedleManagement({ state, dispatch, onLocate }: {
+  state: SimulationState
+  dispatch: Dispatch<SimulationAction>
+  onLocate: (target: NeedleTarget) => void
+}) {
+  const [globalMinutes, setGlobalMinutes] = useState('')
+  const now = useClock(state)
+  const globalDurationMs = parseMinutes(globalMinutes)
+  const hasActive = state.needles.some(({ withdrawnAt }) => withdrawnAt === null)
+
   return (
     <div className="simulation-panel">
-      <form className="simulation-settings" onSubmit={place}>
-        <div className="simulation-target">
-          <div><h3>{point.name}</h3><span>{point.code} · {bodyLabels[body]}人体</span></div>
-          <div className="point-sides" role="group" aria-label="模拟穴位体侧">
-            {pointSides.map((item) => <Button key={item} aria-pressed={item === side} onClick={() => onSide(item)}>{sides[item]}</Button>)}
-          </div>
-        </div>
-        <div className="simulation-fields">
-          <label>针径<select value={diameterMm} onChange={(e) => setDiameter(Number(e.target.value) as NeedleSpec['diameterMm'])}>
-            {needleDiameters.map((value) => <option key={value} value={value}>{value.toFixed(2)} mm</option>)}
-          </select></label>
-          <label>针长<select value={lengthMm} onChange={(e) => setLength(Number(e.target.value) as NeedleSpec['lengthMm'])}>
-            {needleLengths.map(({ mm, cun }) => <option key={mm} value={mm}>{mm} mm · {cun} 寸</option>)}
-          </select></label>
-          <label>刺法预设<select value={method} onChange={(e) => {
-            const next = e.target.value as Method
-            setMethod(next)
-            setAngle(String(methods[next].angle))
-          }}>
-            {Object.entries(methods).map(([value, { name }]) => <option key={value} value={value}>{name}</option>)}
-          </select></label>
-          <label>与皮面夹角（°）<input type="number" min="0" max="90" step="any" value={angle} onChange={(e) => setAngle(e.target.value)} /></label>
-          <label>切面转向（°）<input type="number" min="0" max="360" step="any" value={azimuth} onChange={(e) => setAzimuth(e.target.value)} /></label>
-          <label>沿针深度（模型寸）<input type="number" min="0" step="any" value={depth} placeholder="输入深度"
-            aria-describedby="simulation-scale" onChange={(e) => setDepth(e.target.value)} /></label>
-          <label>单针留针（分钟）<input type="number" min="0" step="any" placeholder="可选"
-            value={needleMinutes} onChange={(e) => setNeedleMinutes(e.target.value)} /></label>
-        </div>
-        <p id="simulation-scale" className="simulation-help">转向 0° 优先沿皮面朝头侧。绘图按 1 模型寸 = {visualMmPerCun} mm，仅用于模拟。针刺资料待复核。</p>
-        {(warnings.length > 0 || beyondLength) && <div className="caution" aria-live="polite">
-          <AlertTriangle size={15} aria-hidden="true" />
-          <div><strong>模拟提示</strong><ul>
-            {beyondLength && <li>模拟深度超过当前针长。</li>}
-            {warnings.map((warning, index) => <li key={`${index}-${warning}`}>{warning}</li>)}
-          </ul></div>
-        </div>}
-        {ready && !target && <p className="simulation-help">缺少此穴的皮面方向数据。可运行 npm run data:build 后刷新。</p>}
-        {occupied && <p className="simulation-help">当前体侧已有模拟针。</p>}
-        <Button className="simulation-primary" type="submit" disabled={!canPlace}>模拟进针</Button>
-      </form>
-
       <section className="simulation-section" aria-label="全局留针计时">
         <div className="simulation-section-title">
           <h3><Timer size={15} aria-hidden="true" />全局计时</h3>
@@ -181,7 +157,7 @@ export function SimulationPanel({ point, body, side, target, ready, state, dispa
                   {removing ? '起针中' : timerText(needle.deadline, now)}
                 </span>
               </div>
-              <p>{bodyLabels[needle.body]} · {sides[needle.side]} · {methods[needle.method].name} · {needle.depthCun} 模型寸</p>
+              <p>{bodyLabels[needle.body]} · {sides[needle.side]} · {methods[needle.method].name} · {needle.depthMm} mm</p>
               <div className="simulation-needle-actions">
                 <select aria-label={`施行手法 · ${label}`} value="" disabled={removing} onChange={(event) => dispatch({
                   type: 'manipulate', id: needle.id, motion: event.target.value as Manipulation, time: Date.now(),

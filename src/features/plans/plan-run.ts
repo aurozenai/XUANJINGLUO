@@ -5,6 +5,7 @@ import type { PatientSex, Period, PlanStep, SideRule } from './side-rule'
 export interface RunSetup {
   sex: PatientSex
   period: Period
+  patient?: string
   needle?: NeedleSpec
   retentionMs?: number
 }
